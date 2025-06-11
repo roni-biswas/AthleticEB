@@ -51,7 +51,7 @@ const Hero = () => {
               style={{ backgroundImage: `url(${banner.img})` }}
             >
               {/* Overlay */}
-              <div className="absolute inset-0 bg-gray-900/80 z-10" />
+              <div className="absolute inset-0 backdrop-blur-xs bg-gray-900/60 z-10" />
 
               {/* Content */}
               <motion.div

@@ -1,12 +1,22 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import brandLogo from "../../assets/brand-logo.png";
 import avatarIcon from "../../assets/avater.png";
 import { Link, NavLink } from "react-router"; // fixed router import
 
 const NavBar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
   const toggleMobileMenu = () => setIsMobileMenuOpen((prev) => !prev);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  // Scroll detection
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 100);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const navLinkClass = ({ isActive }) =>
     `block text-sm font-semibold uppercase tracking-wide px-4 py-2 rounded-md transition-transform duration-300 ${
@@ -54,7 +64,13 @@ const NavBar = () => {
   );
 
   return (
-    <header className="bg-gray-950/95 text-white">
+    <header
+      className={`w-full z-50 transition-all duration-300 ${
+        isScrolled
+          ? "fixed top-0 bg-gray-950 opacity-100 shadow-lg"
+          : "absolute top-0 bg-gray-950/80 opacity-90"
+      }`}
+    >
       <div className="navbar p-0 py-3 max-w-screen-7xl mx-auto px-4 md:px-12 lg:px-16 xl:px-24">
         {/* Left */}
         <div className="navbar-start">
