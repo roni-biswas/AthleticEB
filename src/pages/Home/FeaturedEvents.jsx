@@ -58,8 +58,8 @@ const isComingSoon = (date) => {
 
 const FeaturedEvents = () => {
   return (
-    <section className="bg-gray-950 text-white py-16 px-4 md:px-8 lg:px-16">
-      <div className="max-w-screen-xl mx-auto text-center">
+    <section className="bg-gray-950 text-white">
+      <div className="max-w-screen-7xl mx-auto text-center px-4 md:px-12 lg:px-16 xl:px-24">
         <h2 className="text-3xl md:text-4xl font-bold text-orange-500 mb-10">
           Featured Events
         </h2>

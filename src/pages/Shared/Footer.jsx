@@ -90,7 +90,7 @@ const Footer = () => {
       </div>
 
       {/* Bottom Bar */}
-      <div className="bg-gray-900 text-center py-4 text-sm text-gray-500">
+      <div className="bg-gray-800 text-center py-4 text-sm text-gray-500">
         © {new Date().getFullYear()}{" "}
         <span className="text-orange-500 font-semibold">AthleticHub</span>. All
         rights reserved.
