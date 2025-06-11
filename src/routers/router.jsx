@@ -9,6 +9,7 @@ import EventDetails from "../pages/Events/EventDetails";
 import MyBookings from "../pages/MyBookings/MyBookings";
 import ManageEvents from "../pages/Events/ManageEvents";
 import UpdateEvent from "../pages/Events/UpdateEvent";
+import NotFound from "../pages/NotFound/NotFound";
 
 const router = createBrowserRouter([
   {
@@ -59,7 +60,7 @@ const router = createBrowserRouter([
   },
   {
     path: "*",
-    element: <h2>Error404</h2>,
+    element: <NotFound />,
   },
 ]);
 

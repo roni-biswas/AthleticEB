@@ -55,9 +55,9 @@ const Hero = () => {
 
               {/* Content */}
               <motion.div
-                initial={{ scale: 0.9, opacity: 0 }}
+                initial={{ scale: 0.6, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.6, ease: "easeOut" }}
+                transition={{ duration: 2 }}
                 className="absolute z-20 bg-gray-900 bg-opacity-70 p-6 md:p-10 rounded-xl text-center max-w-xl mx-4 space-y-4 shadow-xl"
               >
                 <h2 className="text-3xl md:text-5xl font-bold text-orange-500">
