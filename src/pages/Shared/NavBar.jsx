@@ -55,7 +55,7 @@ const NavBar = () => {
 
   return (
     <header className="bg-gray-950/95 text-white">
-      <div className="navbar p-0 py-3 max-w-screen-2xl mx-auto px-4 md:px-12 lg:px-16 xl:px-24">
+      <div className="navbar p-0 py-3 max-w-screen-7xl mx-auto px-4 md:px-12 lg:px-16 xl:px-24">
         {/* Left */}
         <div className="navbar-start">
           <Link to="/" className="w-16 md:w-24">
