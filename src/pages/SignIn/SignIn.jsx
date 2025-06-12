@@ -9,14 +9,42 @@ import {
 } from "react-icons/fa";
 import Lottie from "lottie-react";
 import loginAnimation from "../../assets/animation/lottie-login.json";
-import { Link, useLocation } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import SocialLogin from "../Shared/SocialLogin";
+import useAuth from "../../hooks/useAuth";
+import Swal from "sweetalert2";
 
 const SignIn = () => {
+  const { signInUser } = useAuth();
   const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
   const location = useLocation();
 
   const from = location.state || "/";
+
+  const handleSignIn = (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const email = form.email.value;
+    const password = form.password.value;
+
+    // firebase sign in send
+    signInUser(email, password)
+      .then((result) => {
+        if (result.user) {
+          Swal.fire({
+            icon: "success",
+            title: "Login Successful!",
+            showConfirmButton: false,
+            timer: 1500,
+          });
+          navigate(`${location.state ? location.state : "/"}`);
+        }
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
 
   return (
     <section className="min-h-screen flex items-center justify-center bg-gray-900 px-4 py-10 pt-28 text-white">
@@ -37,7 +65,7 @@ const SignIn = () => {
             Welcome Back
           </h2>
 
-          <form className="space-y-4">
+          <form onSubmit={handleSignIn} className="space-y-4">
             {/* Email Input */}
             <div className="form-control">
               <label className="label">
@@ -81,7 +109,10 @@ const SignIn = () => {
 
             {/* Submit Button */}
             <div className="form-control mt-4">
-              <button className="btn w-full bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-transform duration-300">
+              <button
+                type="submit"
+                className="btn w-full bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-transform duration-300"
+              >
                 Sign In
               </button>
             </div>

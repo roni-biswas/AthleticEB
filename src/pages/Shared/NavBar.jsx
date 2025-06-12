@@ -185,7 +185,10 @@ const NavBar = () => {
               <div
                 tabIndex={0}
                 role="button"
-                className="btn p-0 bg-transparent border-0 shadow-none avatar"
+                className="btn p-0 bg-transparent border-0 shadow-none avatar tooltip tooltip-bottom"
+                data-tip={
+                  user ? (user?.displayName ? user?.displayName : "") : ""
+                }
               >
                 <div className="w-8 h-8 rounded-full ring-2 ring-orange-700 ring-offset-base-100 ring-offset-2 overflow-hidden">
                   {user ? (
