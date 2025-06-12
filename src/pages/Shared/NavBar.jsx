@@ -1,14 +1,33 @@
 import React, { useEffect, useState } from "react";
 import brandLogo from "../../assets/brand-logo.png";
 import avatarIcon from "../../assets/avater.png";
-import { Link, NavLink } from "react-router"; // fixed router import
+import { Link, NavLink, useNavigate } from "react-router"; // fixed router import
 import useAuth from "../../hooks/useAuth";
+import Swal from "sweetalert2";
 
 const NavBar = () => {
-  const { user } = useAuth();
+  const { user, signOutUser } = useAuth();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const toggleMobileMenu = () => setIsMobileMenuOpen((prev) => !prev);
   const [isScrolled, setIsScrolled] = useState(false);
+  const navigate = useNavigate();
+
+  const handleSingOut = () => {
+    signOutUser()
+      .then(() => {
+        Swal.fire({
+          position: "top-end",
+          icon: "success",
+          title: "User's Successfully SingOut!",
+          showConfirmButton: false,
+          timer: 1500,
+        });
+        navigate("/");
+      })
+      .catch((error) => {
+        console.log(error.code);
+      });
+  };
 
   // Scroll detection
   useEffect(() => {
@@ -65,7 +84,10 @@ const NavBar = () => {
         </li>
       ) : (
         <li>
-          <button className="block text-sm font-semibold uppercase tracking-wide px-4 py-2 rounded-md transition-transform duration-300 text-gray-700 hover:bg-orange-100 hover:text-orange-700 hover:scale-105">
+          <button
+            onClick={handleSingOut}
+            className="block text-sm font-semibold uppercase tracking-wide px-4 py-2 rounded-md transition-transform duration-300 text-gray-700 hover:bg-orange-100 hover:text-orange-700 hover:scale-105"
+          >
             Logout
           </button>
         </li>
@@ -166,11 +188,19 @@ const NavBar = () => {
                 className="btn p-0 bg-transparent border-0 shadow-none avatar"
               >
                 <div className="w-8 h-8 rounded-full ring-2 ring-orange-700 ring-offset-base-100 ring-offset-2 overflow-hidden">
-                  <img
-                    src={avatarIcon}
-                    alt="User Avatar"
-                    className="w-full h-full object-cover"
-                  />
+                  {user ? (
+                    <img
+                      src={user.photoURL}
+                      alt="User Avatar"
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <img
+                      src={avatarIcon}
+                      alt="User Avatar"
+                      className="w-full h-full object-cover"
+                    />
+                  )}
                 </div>
               </div>
               <ul
