@@ -2,8 +2,10 @@ import React, { useEffect, useState } from "react";
 import brandLogo from "../../assets/brand-logo.png";
 import avatarIcon from "../../assets/avater.png";
 import { Link, NavLink } from "react-router"; // fixed router import
+import useAuth from "../../hooks/useAuth";
 
 const NavBar = () => {
+  const { user } = useAuth();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const toggleMobileMenu = () => setIsMobileMenuOpen((prev) => !prev);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -55,11 +57,19 @@ const NavBar = () => {
           All Events
         </NavLink>
       </li>
-      <li>
-        <NavLink to="/signIn" className={navLinkClass}>
-          Login
-        </NavLink>
-      </li>
+      {!user ? (
+        <li>
+          <NavLink to="/signIn" className={navLinkClass}>
+            Login
+          </NavLink>
+        </li>
+      ) : (
+        <li>
+          <button className="block text-sm font-semibold uppercase tracking-wide px-4 py-2 rounded-md transition-transform duration-300 text-gray-700 hover:bg-orange-100 hover:text-orange-700 hover:scale-105">
+            Logout
+          </button>
+        </li>
+      )}
     </>
   );
 

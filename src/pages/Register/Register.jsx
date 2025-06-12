@@ -7,18 +7,21 @@ import {
   FaLock,
   FaEye,
   FaEyeSlash,
-  FaGoogle,
 } from "react-icons/fa";
 import { MdDone } from "react-icons/md";
 import Lottie from "lottie-react";
 import registerAnimation from "../../assets/animation/lottie-register.json";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import Swal from "sweetalert2";
 import useAuth from "../../hooks/useAuth";
+import SocialLogin from "../Shared/SocialLogin";
 
 const Register = () => {
   const { createUser, setUser, updateUser } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const from = location.state || "/";
   const [showPassword, setShowPassword] = useState(false);
   const [passwordValidations, setPasswordValidations] = useState({
     length: false,
@@ -27,6 +30,7 @@ const Register = () => {
     upper: false,
   });
 
+  // password validation
   const handlePasswordValidation = (value) => {
     const isSixCar = /^.{6,}$/;
     const digitRegex = /(?=.*\d)/;
@@ -224,24 +228,20 @@ const Register = () => {
                 Register
               </button>
             </div>
-
-            {/* Divider */}
-            <div className="divider text-gray-500">OR</div>
-
-            {/* Google Sign Up */}
-            <button className="btn w-full bg-white text-black border-gray-200 hover:scale-105 transition-transform duration-300">
-              <FaGoogle className="text-lg mr-2" />
-              Sign up with Google
-            </button>
-
-            {/* Login Link */}
-            <p className="text-sm text-center mt-4 text-gray-400">
-              Already have an account?{" "}
-              <Link to="/signIn" className="text-orange-400 hover:underline">
-                Log in
-              </Link>
-            </p>
           </form>
+          {/* Divider */}
+          <div className="divider text-gray-500">OR</div>
+
+          {/* Google Sign In */}
+          <SocialLogin from={from} />
+
+          {/* Login Link */}
+          <p className="text-sm text-center mt-4 text-gray-400">
+            Already have an account?{" "}
+            <Link to="/signIn" className="text-orange-400 hover:underline">
+              Log in
+            </Link>
+          </p>
         </div>
       </motion.div>
     </section>
