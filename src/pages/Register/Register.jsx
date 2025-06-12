@@ -12,9 +12,13 @@ import {
 import { MdDone } from "react-icons/md";
 import Lottie from "lottie-react";
 import registerAnimation from "../../assets/animation/lottie-register.json";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
+import Swal from "sweetalert2";
+import useAuth from "../../hooks/useAuth";
 
 const Register = () => {
+  const { createUser, setUser, updateUser } = useAuth();
+  const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
   const [passwordValidations, setPasswordValidations] = useState({
     length: false,
@@ -34,6 +38,42 @@ const Register = () => {
       digit: digitRegex.test(value),
       lower: lowerCaseRegex.test(value),
       upper: upperCaseRegex.test(value),
+    });
+  };
+
+  const handleRegister = (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const formData = new FormData(form);
+    const { name, email, password, photo } = Object.fromEntries(
+      formData.entries()
+    );
+
+    // Check password validity first
+    if (!Object.values(passwordValidations).every(Boolean)) {
+      Swal.fire({
+        icon: "error",
+        title: "Oops...",
+        text: "Your password is invalid!",
+      });
+      return;
+    }
+    // create user in the firebase
+    createUser(email, password).then((result) => {
+      updateUser({ displayName: name, photoURL: photo })
+        .then(() => {
+          setUser({ ...result?.user, displayName: name, photoURL: photo });
+          Swal.fire({
+            icon: "success",
+            title: "Your account is created.",
+            showConfirmButton: false,
+            timer: 1500,
+          });
+          navigate("/");
+        })
+        .catch((error) => {
+          console.log(error);
+        });
     });
   };
 
@@ -60,7 +100,7 @@ const Register = () => {
             Create an Account
           </h2>
 
-          <form className="space-y-4">
+          <form onSubmit={handleRegister} className="space-y-4">
             {/* Full Name */}
             <div className="form-control">
               <label className="label">
@@ -177,7 +217,10 @@ const Register = () => {
 
             {/* Register Button */}
             <div className="form-control mt-4">
-              <button className="btn w-full bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-transform duration-300">
+              <button
+                type="submit"
+                className="btn w-full bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-transform duration-300"
+              >
                 Register
               </button>
             </div>
