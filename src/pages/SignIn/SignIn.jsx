@@ -9,6 +9,7 @@ import {
 } from "react-icons/fa";
 import Lottie from "lottie-react";
 import loginAnimation from "../../assets/animation/lottie-login.json";
+import { Link } from "react-router";
 
 const SignIn = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -117,9 +118,9 @@ const SignIn = () => {
             {/* Register Link */}
             <p className="text-sm text-center mt-4 text-gray-400">
               Don&apos;t have an account?
-              <a href="/register" className="text-orange-400 hover:underline">
+              <Link to="/register" className="text-orange-400 hover:underline">
                 Create one
-              </a>
+              </Link>
             </p>
           </form>
         </div>

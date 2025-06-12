@@ -12,6 +12,7 @@ import {
 import { MdDone } from "react-icons/md";
 import Lottie from "lottie-react";
 import registerAnimation from "../../assets/animation/lottie-register.json";
+import { Link } from "react-router";
 
 const Register = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -193,9 +194,9 @@ const Register = () => {
             {/* Login Link */}
             <p className="text-sm text-center mt-4 text-gray-400">
               Already have an account?{" "}
-              <a href="/signIn" className="text-orange-400 hover:underline">
+              <Link to="/signIn" className="text-orange-400 hover:underline">
                 Log in
-              </a>
+              </Link>
             </p>
           </form>
         </div>
