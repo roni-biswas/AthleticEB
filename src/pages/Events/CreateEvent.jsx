@@ -146,7 +146,7 @@ const CreateEvent = () => {
                   name="creatorName"
                   defaultValue={user?.displayName || ""}
                   readOnly
-                  className="input input-bordered w-full bg-gray-800 text-white"
+                  className="input input-bordered w-full  text-gray-500"
                 />
               </div>
               <div className="form-control">
@@ -158,7 +158,7 @@ const CreateEvent = () => {
                   name="creatorEmail"
                   defaultValue={user?.email || ""}
                   readOnly
-                  className="input input-bordered w-full bg-gray-800 text-white"
+                  className="input input-bordered w-full  text-gray-500"
                 />
               </div>
             </div>

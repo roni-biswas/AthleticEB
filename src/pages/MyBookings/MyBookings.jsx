@@ -44,11 +44,11 @@ const MyBookings = () => {
         >
           {viewMode === "card" ? (
             <>
-              <FaTable className="mr-2" /> Table View
+              <FaThLarge className="mr-2" /> Card View
             </>
           ) : (
             <>
-              <FaThLarge className="mr-2" /> Card View
+              <FaTable className="mr-2" /> Table View
             </>
           )}
         </button>
@@ -63,6 +63,49 @@ const MyBookings = () => {
           You haven’t booked any events yet.
         </motion.p>
       ) : viewMode === "card" ? (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="overflow-x-auto"
+        >
+          <table className="table table-zebra text-gray-700  border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-100  text-orange-600 dark:text-orange-400">
+              <tr>
+                <th>#</th>
+                <th>Event</th>
+                <th>Date</th>
+                <th>Creator</th>
+                <th>Location</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {bookings.map((booking, index) => (
+                <tr
+                  key={booking.id}
+                  className="hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                >
+                  <td>{index + 1}</td>
+                  <td className="font-semibold text-orange-600 dark:text-orange-300">
+                    {booking.eventName}
+                  </td>
+                  <td>{booking.eventDate}</td>
+                  <td>{booking.creatorName}</td>
+                  <td>{booking.location || "N/A"}</td>
+                  <td>
+                    <button
+                      onClick={() => handleDelete(booking.id)}
+                      className="text-sm px-3 py-1 rounded-lg bg-red-500 hover:bg-red-400 text-white transition-all"
+                    >
+                      <FaTrash className="inline mr-1" /> Cancel
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </motion.div>
+      ) : (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -114,49 +157,6 @@ const MyBookings = () => {
               </motion.div>
             ))}
           </AnimatePresence>
-        </motion.div>
-      ) : (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="overflow-x-auto"
-        >
-          <table className="table table-zebra text-gray-700  border border-gray-200 dark:border-gray-700">
-            <thead className="bg-gray-100  text-orange-600 dark:text-orange-400">
-              <tr>
-                <th>#</th>
-                <th>Event</th>
-                <th>Date</th>
-                <th>Creator</th>
-                <th>Location</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              {bookings.map((booking, index) => (
-                <tr
-                  key={booking.id}
-                  className="hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-                >
-                  <td>{index + 1}</td>
-                  <td className="font-semibold text-orange-600 dark:text-orange-300">
-                    {booking.eventName}
-                  </td>
-                  <td>{booking.eventDate}</td>
-                  <td>{booking.creatorName}</td>
-                  <td>{booking.location || "N/A"}</td>
-                  <td>
-                    <button
-                      onClick={() => handleDelete(booking.id)}
-                      className="text-sm px-3 py-1 rounded-lg bg-red-500 hover:bg-red-400 text-white transition-all"
-                    >
-                      <FaTrash className="inline mr-1" /> Cancel
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
         </motion.div>
       )}
     </section>
