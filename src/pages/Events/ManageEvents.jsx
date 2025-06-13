@@ -10,6 +10,7 @@ import {
   FaTrash,
 } from "react-icons/fa";
 import { dummyBookings } from "../../dummyData/dummyData";
+import { Link } from "react-router";
 
 const ManageEvents = () => {
   const [events, setEvents] = useState([]);
@@ -89,9 +90,12 @@ const ManageEvents = () => {
                   <td>{event.creatorName}</td>
                   <td>{event.location || "N/A"}</td>
                   <td className="flex gap-2">
-                    <button className="text-sm px-3 py-1 rounded-lg bg-blue-500 hover:bg-blue-400 text-white transition-all">
+                    <Link
+                      to="/updateEvent"
+                      className="text-sm px-3 py-1 rounded-lg bg-blue-500 hover:bg-blue-400 text-white transition-all"
+                    >
                       <FaEdit className="inline mr-1" /> Update
-                    </button>
+                    </Link>
                     <button className="text-sm px-3 py-1 rounded-lg bg-red-500 hover:bg-red-400 text-white transition-all">
                       <FaTrash className="inline mr-1" /> Delete
                     </button>
@@ -118,12 +122,13 @@ const ManageEvents = () => {
                 className="bg-base-100 shadow-xl rounded-2xl p-6 border border-gray-200 dark:border-gray-700 relative transition-transform hover:shadow-2xl hover:border-orange-400"
               >
                 <div className="absolute top-3 right-3 flex gap-2">
-                  <button
+                  <Link
+                    to="/updateEvent"
                     className="text-blue-500 hover:text-blue-400 transition-colors"
                     title="Update"
                   >
                     <FaEdit />
-                  </button>
+                  </Link>
                   <button
                     className="text-red-500 hover:text-red-400 transition-colors"
                     title="Delete"

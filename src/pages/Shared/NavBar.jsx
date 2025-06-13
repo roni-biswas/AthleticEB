@@ -162,7 +162,12 @@ const NavBar = () => {
               <ul className="p-4 space-y-2 text-gray-800">
                 {/* Profile section with submenu */}
                 <li className="relative group">
-                  <div className="bg-orange-100 text-gray-800 px-4 py-2 rounded-md font-semibold uppercase cursor-pointer">
+                  <div
+                    className="bg-orange-100 w-full text-gray-800 px-4 py-2 rounded-md font-semibold uppercase cursor-pointer tooltip tooltip-bottom"
+                    data-tip={
+                      user ? (user?.displayName ? user?.displayName : "") : ""
+                    }
+                  >
                     Profile
                   </div>
                   <ul className="absolute top-0 right-full mt-0 mr-2 w-48 bg-white rounded-md p-2 transform scale-0 group-hover:scale-100 origin-right transition-transform duration-300 shadow-lg z-20">

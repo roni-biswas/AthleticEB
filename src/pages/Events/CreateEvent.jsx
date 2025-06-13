@@ -32,7 +32,7 @@ const CreateEvent = () => {
       >
         {/* Lottie Animation */}
         <div className="hidden lg:flex flex-1 justify-center">
-          <Lottie animationData={eventAnimation} loop className="w-80 h-80" />
+          <Lottie animationData={eventAnimation} loop className="w-96 h-96" />
         </div>
 
         {/* Event Form */}
