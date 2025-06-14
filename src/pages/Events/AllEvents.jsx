@@ -12,6 +12,7 @@ import axios from "axios";
 import debounce from "lodash.debounce";
 import useAuth from "../../hooks/useAuth";
 import Loading from "../../components/Loading";
+import { Link } from "react-router";
 
 const AllEvents = () => {
   const { loading } = useAuth();
@@ -161,9 +162,12 @@ const AllEvents = () => {
                   {event.creatorName}
                 </p>
                 <div className="mt-4">
-                  <button className="btn btn-sm bg-orange-500 text-white hover:bg-orange-600 w-full">
+                  <Link
+                    to={`/eventDetails/${event._id}`}
+                    className="btn btn-sm bg-orange-500 text-white hover:bg-orange-600 w-full"
+                  >
                     View Details
-                  </button>
+                  </Link>
                 </div>
               </motion.div>
             ))}
@@ -202,9 +206,12 @@ const AllEvents = () => {
                   <td>{highlightMatch(event.location, searchTerm)}</td>
                   <td>{event.creatorName}</td>
                   <td>
-                    <button className="btn btn-xs bg-orange-500 text-white hover:bg-orange-600">
+                    <Link
+                      to={`/eventDetails/${event._id}`}
+                      className="btn btn-xs bg-orange-500 text-white hover:bg-orange-600"
+                    >
                       View Details
-                    </button>
+                    </Link>
                   </td>
                 </tr>
               ))}

@@ -11,6 +11,7 @@ import ManageEvents from "../pages/Events/ManageEvents";
 import UpdateEvent from "../pages/Events/UpdateEvent";
 import NotFound from "../pages/NotFound/NotFound";
 import PrivateRoute from "./PrivateRoute";
+import Loading from "../components/Loading";
 
 const router = createBrowserRouter([
   {
@@ -25,6 +26,13 @@ const router = createBrowserRouter([
         path: "all-events",
         Component: AllEvents,
       },
+      {
+        path: "eventDetails/:id",
+        loader: ({ params }) =>
+          fetch(`${import.meta.env.VITE_BASE_URL}/events/${params.id}`),
+        element: <EventDetails />,
+        hydrateFallbackElement: <Loading />,
+      },
 
       // private route
       {
@@ -32,14 +40,6 @@ const router = createBrowserRouter([
         element: (
           <PrivateRoute>
             <CreateEvent />
-          </PrivateRoute>
-        ),
-      },
-      {
-        path: "events",
-        element: (
-          <PrivateRoute>
-            <EventDetails />
           </PrivateRoute>
         ),
       },

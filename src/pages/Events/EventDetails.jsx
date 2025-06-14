@@ -6,19 +6,21 @@ import {
   FaMapMarkedAlt,
 } from "react-icons/fa";
 import useAuth from "../../hooks/useAuth";
+import { useLoaderData } from "react-router";
 
-const EventDetails = ({ event }) => {
+const EventDetails = () => {
+  const event = useLoaderData();
   const { user } = useAuth();
 
-  // const {
-  //   eventName,
-  //   eventType,
-  //   eventDate,
-  //   description,
-  //   creatorEmail,
-  //   creatorName,
-  //   image,
-  // } = event || {};
+  const {
+    eventName,
+    eventType,
+    eventDate,
+    description,
+    creatorEmail,
+    creatorName,
+    image,
+  } = event || {};
 
   const handleBooking = (e) => {
     e.preventDefault();
@@ -38,12 +40,12 @@ const EventDetails = ({ event }) => {
   };
 
   return (
-    <section className="min-h-screen px-4 py-16 pt-28 bg-gray-900 text-white flex justify-center items-start">
+    <section className="min-h-screen px-4 py-16 pt-28 bg-gray-100 dark:bg-gray-900 text-base-content transition-colors duration-300 flex justify-center items-start">
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="bg-base-100 rounded-2xl shadow-2xl max-w-5xl w-full p-6 lg:p-10"
+        className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl max-w-5xl w-full p-6 lg:p-10 text-gray-800 dark:text-gray-100"
       >
         {/* Image & Title */}
         <div className="flex flex-col lg:flex-row gap-10">
@@ -54,20 +56,24 @@ const EventDetails = ({ event }) => {
           />
 
           <div className="flex-1 space-y-4">
-            <h2 className="text-3xl font-bold text-orange-500">{eventName}</h2>
-            <p className="flex items-center gap-2 text-gray-300">
-              <FaMapMarkedAlt className="text-orange-400" /> Type:{" "}
-              <span className="text-white font-semibold">{eventType}</span>
+            <h2 className="text-3xl font-bold text-orange-600 dark:text-orange-400">
+              {eventName}
+            </h2>
+            <p className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
+              <FaMapMarkedAlt className="text-orange-500" />
+              Type: <span className="font-semibold">{eventType}</span>
             </p>
-            <p className="flex items-center gap-2 text-gray-300">
-              <FaCalendarAlt className="text-orange-400" /> Date:{" "}
-              <span className="text-white font-semibold">{eventDate}</span>
+            <p className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
+              <FaCalendarAlt className="text-orange-500" />
+              Date: <span className="font-semibold">{eventDate}</span>
             </p>
-            <p className="text-gray-400">{description}</p>
-            <div className="text-sm mt-4 text-gray-400">
+            <p className="text-gray-700 dark:text-gray-300">{description}</p>
+            <div className="text-sm text-gray-500 dark:text-gray-400 mt-4">
               Created by:{" "}
-              <span className="text-white font-medium">{creatorName}</span> (
-              <span className="text-orange-400">{creatorEmail}</span>)
+              <span className="font-medium text-gray-800 dark:text-white">
+                {creatorName}
+              </span>{" "}
+              (<span className="text-orange-500">{creatorEmail}</span>)
             </div>
           </div>
         </div>
@@ -75,14 +81,14 @@ const EventDetails = ({ event }) => {
         {/* Booking Form */}
         <form
           onSubmit={handleBooking}
-          className="mt-10 bg-gray-800 p-6 rounded-xl shadow-inner"
+          className="mt-10 bg-gray-50 dark:bg-gray-700 p-6 rounded-xl shadow-inner"
         >
-          <h3 className="text-2xl font-semibold text-orange-400 mb-4">
+          <h3 className="text-2xl font-semibold text-orange-600 dark:text-orange-400 mb-4">
             Participant Info
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="form-control">
-              <label className="label text-gray-400">
+            <div className="form-control  md:flex items-center gap-2">
+              <label className="label text-gray-600 dark:text-gray-300">
                 <FaUserAlt className="mr-2" /> Name
               </label>
               <input
@@ -90,21 +96,23 @@ const EventDetails = ({ event }) => {
                 name="participantName"
                 defaultValue={user?.displayName}
                 required
+                disabled
                 readOnly
-                className="input input-bordered bg-gray-700 text-white"
+                className="input input-bordered bg-white dark:bg-gray-800 text-black dark:text-white"
               />
             </div>
-            <div className="form-control">
-              <label className="label text-gray-400">
+            <div className="form-control  md:flex items-center gap-2">
+              <label className="label text-gray-600 dark:text-gray-300">
                 <FaEnvelope className="mr-2" /> Email
               </label>
               <input
                 type="email"
                 name="participantEmail"
                 defaultValue={user?.email}
+                disabled
                 required
                 readOnly
-                className="input input-bordered bg-gray-700 text-white"
+                className="input input-bordered bg-white dark:bg-gray-800 text-black dark:text-white"
               />
             </div>
           </div>
