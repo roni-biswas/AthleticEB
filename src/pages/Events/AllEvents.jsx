@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   FaSearch,
   FaThLarge,
@@ -8,36 +8,81 @@ import {
   FaUser,
 } from "react-icons/fa";
 import { motion } from "framer-motion";
-
-const dummyEvents = [
-  {
-    id: 1,
-    eventName: "Summer Marathon",
-    eventDate: "2025-07-12",
-    location: "Dhaka, Bangladesh",
-    creator: "Roni Biswas",
-    image: "https://source.unsplash.com/featured/?marathon",
-  },
-  {
-    id: 2,
-    eventName: "Beach Volleyball",
-    eventDate: "2025-07-20",
-    location: "Cox's Bazar",
-    creator: "Salma Khatun",
-    image: "https://source.unsplash.com/featured/?volleyball",
-  },
-  {
-    id: 3,
-    eventName: "Urban Cycling Race",
-    eventDate: "2025-08-05",
-    location: "Chattogram",
-    creator: "Arif Rahman",
-    image: "https://source.unsplash.com/featured/?cycling",
-  },
-];
+import axios from "axios";
+import debounce from "lodash.debounce";
+import useAuth from "../../hooks/useAuth";
+import Loading from "../../components/Loading";
 
 const AllEvents = () => {
+  const { loading } = useAuth();
   const [viewMode, setViewMode] = useState("card");
+  const [events, setEvents] = useState([]);
+  const [filteredEvents, setFilteredEvents] = useState([]);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [search, setSearch] = useState("");
+  const [isLoading, setIsLoading] = useState(true);
+
+  // Fetch events
+  useEffect(() => {
+    const fetchEvents = async () => {
+      try {
+        const res = await axios.get(`${import.meta.env.VITE_BASE_URL}/events`);
+        setEvents(res.data);
+        setFilteredEvents(res.data);
+      } catch (error) {
+        console.error("Failed to fetch events:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchEvents();
+  }, []);
+
+  // Filter on search
+  useEffect(() => {
+    const lowerSearch = searchTerm.toLowerCase();
+    const filtered = events.filter((event) => {
+      const name = event?.eventName?.toLowerCase() || "";
+      const location = event?.location?.toLowerCase() || "";
+      return name.includes(lowerSearch) || location.includes(lowerSearch);
+    });
+    setFilteredEvents(filtered);
+  }, [searchTerm, events]);
+
+  // Debounce search
+  const debouncedSearch = useMemo(
+    () =>
+      debounce((value) => {
+        setSearchTerm(value);
+      }, 300),
+    []
+  );
+
+  const handleSearchChange = (e) => {
+    setSearch(e.target.value);
+    debouncedSearch(e.target.value);
+  };
+
+  // Highlight search match
+  const highlightMatch = (text, query) => {
+    if (!text) return "";
+    if (!query) return text;
+    const regex = new RegExp(`(${query})`, "gi");
+    return text.split(regex).map((part, i) =>
+      part.toLowerCase() === query.toLowerCase() ? (
+        <span key={i} className="bg-yellow-200 dark:bg-yellow-600 px-1 rounded">
+          {part}
+        </span>
+      ) : (
+        part
+      )
+    );
+  };
+
+  // Show loading spinner
+  if (isLoading || loading) {
+    return <Loading />;
+  }
 
   return (
     <section className="min-h-screen bg-white dark:bg-gray-900 py-28 px-4 md:px-12 lg:px-16 xl:px-24 transition-colors">
@@ -57,8 +102,10 @@ const AllEvents = () => {
           <div className="relative w-full max-w-sm">
             <input
               type="text"
-              placeholder="Search events..."
-              className="input input-bordered w-full pl-10 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white"
+              placeholder="Search by event or location..."
+              value={search}
+              onChange={handleSearchChange}
+              className="input input-bordered w-full md:w-xs pl-10 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white"
             />
             <FaSearch className="absolute top-3 left-3 text-gray-400" />
           </div>
@@ -85,42 +132,49 @@ const AllEvents = () => {
 
       {/* Card View */}
       {viewMode === "card" ? (
-        <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-          {dummyEvents.map((event) => (
-            <motion.div
-              key={event.id}
-              whileHover={{ scale: 1.02 }}
-              className="bg-base-100 shadow-lg rounded-2xl p-6 border border-gray-200 dark:border-gray-700 transition-transform"
-            >
-              <img
-                src={event.image}
-                alt={event.eventName}
-                className="w-full h-40 object-cover rounded-xl mb-4"
-              />
-              <h3 className="text-xl font-bold text-orange-600 dark:text-orange-400">
-                {event.eventName}
-              </h3>
-              <p className="flex items-center text-sm mt-2 text-gray-600 dark:text-gray-400">
-                <FaCalendarAlt className="mr-2 text-orange-500" />
-                {event.eventDate}
-              </p>
-              <p className="flex items-center text-sm text-gray-600 dark:text-gray-400">
-                <FaMapMarkerAlt className="mr-2 text-orange-500" />
-                {event.location}
-              </p>
-              <p className="flex items-center text-sm text-gray-600 dark:text-gray-400">
-                <FaUser className="mr-2 text-orange-500" />
-                {event.creator}
-              </p>
-              <div className="mt-4">
-                <button className="btn btn-sm bg-orange-500 text-white hover:bg-orange-600 w-full">
-                  View Details
-                </button>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      ) : (
+        filteredEvents.length > 0 ? (
+          <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+            {filteredEvents.map((event) => (
+              <motion.div
+                key={event._id || event.id}
+                whileHover={{ scale: 1.02 }}
+                className="bg-base-100 shadow-lg rounded-2xl p-6 border border-gray-200 dark:border-gray-700 transition-transform"
+              >
+                <img
+                  src={event.image}
+                  alt={event.eventName}
+                  className="w-full h-40 object-cover rounded-xl mb-4"
+                />
+                <h3 className="text-xl font-bold text-orange-600 dark:text-orange-400">
+                  {highlightMatch(event.eventName, searchTerm)}
+                </h3>
+                <p className="flex items-center text-sm mt-2 text-gray-600 dark:text-gray-400">
+                  <FaCalendarAlt className="mr-2 text-orange-500" />
+                  {event.eventDate}
+                </p>
+                <p className="flex items-center text-sm text-gray-600 dark:text-gray-400">
+                  <FaMapMarkerAlt className="mr-2 text-orange-500" />
+                  {highlightMatch(event.location, searchTerm)}
+                </p>
+                <p className="flex items-center text-sm text-gray-600 dark:text-gray-400">
+                  <FaUser className="mr-2 text-orange-500" />
+                  {event.creatorName}
+                </p>
+                <div className="mt-4">
+                  <button className="btn btn-sm bg-orange-500 text-white hover:bg-orange-600 w-full">
+                    View Details
+                  </button>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        ) : (
+          <div className="text-center text-gray-500 dark:text-gray-400 mt-12">
+            No events found matching{" "}
+            <span className="font-semibold">"{searchTerm}"</span>
+          </div>
+        )
+      ) : filteredEvents.length > 0 ? (
         // Table View
         <div className="overflow-x-auto">
           <table className="table table-zebra border border-gray-200 dark:border-gray-700 text-gray-700">
@@ -130,21 +184,23 @@ const AllEvents = () => {
                 <th>Event</th>
                 <th>Date</th>
                 <th>Location</th>
-                <th>Creator</th>
+                <th>creatorName</th>
                 <th>Action</th>
               </tr>
             </thead>
             <tbody>
-              {dummyEvents.map((event, index) => (
+              {filteredEvents.map((event, index) => (
                 <tr
-                  key={event.id}
+                  key={event._id || event.id}
                   className="hover:bg-gray-100 dark:hover:bg-gray-800"
                 >
                   <td>{index + 1}</td>
-                  <td className="font-medium">{event.eventName}</td>
+                  <td className="font-medium">
+                    {highlightMatch(event.eventName, searchTerm)}
+                  </td>
                   <td>{event.eventDate}</td>
-                  <td>{event.location}</td>
-                  <td>{event.creator}</td>
+                  <td>{highlightMatch(event.location, searchTerm)}</td>
+                  <td>{event.creatorName}</td>
                   <td>
                     <button className="btn btn-xs bg-orange-500 text-white hover:bg-orange-600">
                       View Details
@@ -154,6 +210,11 @@ const AllEvents = () => {
               ))}
             </tbody>
           </table>
+        </div>
+      ) : (
+        <div className="text-center text-gray-500 dark:text-gray-400 mt-12">
+          No events found matching{" "}
+          <span className="font-semibold">"{searchTerm}"</span>
         </div>
       )}
     </section>

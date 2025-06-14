@@ -27,7 +27,7 @@ const CreateEvent = () => {
     createNewEvent.creatorName = user?.displayName;
 
     axios
-      .post(`${import.meta.env.VITE_BASE_URL}/add-event`, createNewEvent)
+      .post(`${import.meta.env.VITE_BASE_URL}/create-event`, createNewEvent)
       .then((data) => {
         if (data?.data?.insertedId) {
           Swal.fire({
