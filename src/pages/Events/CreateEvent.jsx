@@ -10,16 +10,34 @@ import {
 import Lottie from "lottie-react";
 import eventAnimation from "../../assets/animation/create-event.json";
 import useAuth from "../../hooks/useAuth";
+import Swal from "sweetalert2";
+import { useNavigate } from "react-router";
+import axios from "axios";
 
 const CreateEvent = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
 
   const handleCreate = (e) => {
     e.preventDefault();
     const form = e.target;
     const formData = new FormData(form);
-    const createEventFormData = Object.fromEntries(formData.entries());
-    console.log(createEventFormData);
+    const createNewEvent = Object.fromEntries(formData.entries());
+    createNewEvent.creatorEmail = user?.email;
+    createNewEvent.creatorName = user?.displayName;
+
+    axios
+      .post(`${import.meta.env.VITE_BASE_URL}/add-event`, createNewEvent)
+      .then((data) => {
+        if (data?.data?.insertedId) {
+          Swal.fire({
+            title: "Good job!",
+            text: "Your event has been successfully created.",
+            icon: "success",
+          });
+          navigate("/manageEvents");
+        }
+      });
   };
 
   return (
@@ -48,7 +66,7 @@ const CreateEvent = () => {
                 <FaTag className="mr-2" /> Event Name
               </label>
               <input
-                name="name"
+                name="eventName"
                 type="text"
                 placeholder="Event Name"
                 className="input input-bordered w-full bg-gray-800 text-white"
@@ -62,7 +80,7 @@ const CreateEvent = () => {
                 <FaTag className="mr-2" /> Event Type
               </label>
               <select
-                name="type"
+                name="eventType"
                 defaultValue=""
                 className="select select-bordered w-full bg-gray-800 text-white"
                 required
@@ -87,7 +105,7 @@ const CreateEvent = () => {
                 <FaCalendarAlt className="mr-2" /> Event Date
               </label>
               <input
-                name="date"
+                name="eventDate"
                 type="date"
                 className="input input-bordered w-full bg-gray-800 text-white"
                 required
@@ -146,7 +164,8 @@ const CreateEvent = () => {
                   name="creatorName"
                   defaultValue={user?.displayName || ""}
                   readOnly
-                  className="input input-bordered w-full  text-gray-500"
+                  disabled
+                  className="input input-bordered w-full  text-gray-300"
                 />
               </div>
               <div className="form-control">
@@ -157,8 +176,9 @@ const CreateEvent = () => {
                   type="email"
                   name="creatorEmail"
                   defaultValue={user?.email || ""}
+                  disabled
                   readOnly
-                  className="input input-bordered w-full  text-gray-500"
+                  className="input input-bordered w-full  text-gray-300"
                 />
               </div>
             </div>
