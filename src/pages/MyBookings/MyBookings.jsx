@@ -8,23 +8,64 @@ import {
   FaThLarge,
   FaTrash,
 } from "react-icons/fa";
-import { dummyBookings } from "../../dummyData/dummyData";
+import useAuth from "../../hooks/useAuth";
+import axios from "axios";
+import Swal from "sweetalert2";
+import Loading from "../../components/Loading";
 
 const MyBookings = () => {
+  const { user } = useAuth();
   const [bookings, setBookings] = useState([]);
   const [viewMode, setViewMode] = useState("card");
 
   useEffect(() => {
-    setBookings(dummyBookings);
-  }, []);
+    const fetchBookings = async () => {
+      try {
+        const res = await fetch(
+          `${import.meta.env.VITE_BASE_URL}/bookings?email=${user?.email}`
+        );
+        const data = await res.json();
+        setBookings(data);
+      } catch (err) {
+        console.error("Failed to load bookings", err);
+      }
+    };
+
+    if (user?.email) fetchBookings();
+  }, [user?.email]);
 
   const toggleView = () => {
     setViewMode((prev) => (prev === "card" ? "table" : "card"));
   };
 
   const handleDelete = (id) => {
-    const updatedBookings = bookings.filter((b) => b.id !== id);
-    setBookings(updatedBookings);
+    Swal.fire({
+      title: "Are you sure?",
+      text: "Do you really want to cancel this booking?",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#d33",
+      cancelButtonColor: "#3085d6",
+      confirmButtonText: "Yes, cancel it!",
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+        try {
+          const res = await axios.delete(
+            `${import.meta.env.VITE_BASE_URL}/bookings/${id}`
+          );
+          if (res.data.deletedCount > 0) {
+            setBookings((prev) => prev.filter((b) => b._id !== id));
+            Swal.fire(
+              "Cancelled!",
+              "Your booking has been cancelled.",
+              "success"
+            );
+          }
+        } catch (err) {
+          if (err) Swal.fire("Error!", "Failed to cancel booking.", "error");
+        }
+      }
+    });
   };
 
   return (
@@ -73,8 +114,9 @@ const MyBookings = () => {
               <tr>
                 <th>#</th>
                 <th>Event</th>
-                <th>Date</th>
-                <th>Creator</th>
+                <th>Event Type</th>
+                <th>Event Date</th>
+                <th>Creator Name</th>
                 <th>Location</th>
                 <th>Action</th>
               </tr>
@@ -82,19 +124,20 @@ const MyBookings = () => {
             <tbody>
               {bookings.map((booking, index) => (
                 <tr
-                  key={booking.id}
+                  key={booking._id}
                   className="hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
                 >
                   <td>{index + 1}</td>
                   <td className="font-semibold text-orange-600 dark:text-orange-300">
                     {booking.eventName}
                   </td>
+                  <td>{booking.eventType}</td>
                   <td>{booking.eventDate}</td>
                   <td>{booking.creatorName}</td>
                   <td>{booking.location || "N/A"}</td>
                   <td>
                     <button
-                      onClick={() => handleDelete(booking.id)}
+                      onClick={() => handleDelete(booking._id)}
                       className="text-sm px-3 py-1 rounded-lg bg-red-500 hover:bg-red-400 text-white transition-all"
                     >
                       <FaTrash className="inline mr-1" /> Cancel
@@ -114,7 +157,7 @@ const MyBookings = () => {
           <AnimatePresence>
             {bookings.map((booking) => (
               <motion.div
-                key={booking.id}
+                key={booking._id}
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.8 }}
@@ -122,7 +165,7 @@ const MyBookings = () => {
                 className="bg-base-100 shadow-xl rounded-2xl p-6 border border-gray-200 dark:border-gray-700 relative transition-transform hover:shadow-2xl hover:border-orange-400"
               >
                 <button
-                  onClick={() => handleDelete(booking.id)}
+                  onClick={() => handleDelete(booking._id)}
                   className="absolute top-3 right-3 text-red-500 hover:text-red-400 transition-colors"
                   title="Cancel Booking"
                 >

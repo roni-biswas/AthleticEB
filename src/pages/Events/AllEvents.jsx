@@ -78,7 +78,7 @@ const AllEvents = () => {
     const regex = new RegExp(`(${query})`, "gi");
     return text.split(regex).map((part, i) =>
       part.toLowerCase() === query.toLowerCase() ? (
-        <span key={i} className="bg-yellow-200 dark:bg-yellow-600 px-1 rounded">
+        <span key={i} className="bg-yellow-600 dark:bg-yellow-200 px-1 rounded">
           {part}
         </span>
       ) : (

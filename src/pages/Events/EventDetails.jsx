@@ -20,7 +20,6 @@ const EventDetails = () => {
     eventType,
     eventDate,
     description,
-    creatorEmail,
     creatorName,
     image,
   } = event || {};
@@ -108,8 +107,7 @@ const EventDetails = () => {
               Created by:{" "}
               <span className="font-medium text-gray-800 dark:text-white">
                 {creatorName}
-              </span>{" "}
-              (<span className="text-orange-500">{creatorEmail}</span>)
+              </span>
             </div>
           </div>
         </div>
