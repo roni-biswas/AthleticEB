@@ -6,13 +6,16 @@ import {
   FaMapMarkedAlt,
 } from "react-icons/fa";
 import useAuth from "../../hooks/useAuth";
-import { useLoaderData } from "react-router";
+import { useLoaderData, useNavigate } from "react-router";
+import Swal from "sweetalert2";
 
 const EventDetails = () => {
   const event = useLoaderData();
   const { user } = useAuth();
+  const navigate = useNavigate();
 
   const {
+    _id,
     eventName,
     eventType,
     eventDate,
@@ -22,21 +25,54 @@ const EventDetails = () => {
     image,
   } = event || {};
 
-  const handleBooking = (e) => {
+  const handleBooking = async (e) => {
     e.preventDefault();
-    const form = e.target;
-    const participantName = form.participantName.value;
-    const participantEmail = form.participantEmail.value;
 
     const bookingData = {
-      eventId: event._id,
+      eventId: _id,
       eventName,
-      participantName,
-      participantEmail,
+      eventDate,
+      participantName: user?.displayName,
+      participantEmail: user?.email,
+      user_email: user?.email,
     };
 
-    console.log("Booking Submitted:", bookingData);
-    // TODO: send to API
+    try {
+      // Check if this user already booked the event
+      const checkRes = await fetch(
+        `${import.meta.env.VITE_BASE_URL}/bookings/check?eventId=${_id}&email=${
+          user?.email
+        }`
+      );
+      const alreadyBooked = await checkRes.json();
+
+      if (alreadyBooked?.booked) {
+        return Swal.fire(
+          "Already Booked!",
+          "You have already booked this event.",
+          "info"
+        );
+      }
+
+      // event booking
+      const res = await fetch(`${import.meta.env.VITE_BASE_URL}/bookings`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(bookingData),
+      });
+
+      const result = await res.json();
+
+      if (result.insertedId || result.acknowledged) {
+        Swal.fire("Success!", "Event successfully booked!", "success");
+        navigate("/myBookings");
+      } else {
+        Swal.fire("Error", "Booking failed. Try again later.", "error");
+      }
+    } catch (err) {
+      console.error(err);
+      Swal.fire("Error", "Something went wrong!", "error");
+    }
   };
 
   return (

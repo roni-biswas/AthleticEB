@@ -30,7 +30,11 @@ const router = createBrowserRouter([
         path: "eventDetails/:id",
         loader: ({ params }) =>
           fetch(`${import.meta.env.VITE_BASE_URL}/events/${params.id}`),
-        element: <EventDetails />,
+        element: (
+          <PrivateRoute>
+            <EventDetails />
+          </PrivateRoute>
+        ),
         hydrateFallbackElement: <Loading />,
       },
 
