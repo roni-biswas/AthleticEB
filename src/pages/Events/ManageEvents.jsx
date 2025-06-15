@@ -9,15 +9,15 @@ import {
   FaEdit,
   FaTrash,
 } from "react-icons/fa";
-import { dummyBookings } from "../../dummyData/dummyData";
 import { Link } from "react-router";
 import useAuth from "../../hooks/useAuth";
 
 const myEventsPromise = (email) => {
-  return fetch(`http://localhost:3000/my-events?email=${email}`).then((res) =>
-    res.json()
-  );
+  return fetch(
+    `${import.meta.env.VITE_BASE_URL}/my-events?email=${email}`
+  ).then((res) => res.json());
 };
+
 const ManageEvents = () => {
   const { user } = useAuth();
   const [events, setEvents] = useState([]);
@@ -25,14 +25,18 @@ const ManageEvents = () => {
 
   useEffect(() => {
     if (!user?.email) return;
-    myEventsPromise(user.email)
-      .then((data) => {
+
+    const fetchEvents = async () => {
+      try {
+        const data = await myEventsPromise(user.email);
         setEvents(data);
-      })
-      .catch((error) => {
+      } catch (error) {
         console.error("Error fetching events:", error);
-      });
-  }, [user]);
+      }
+    };
+
+    fetchEvents();
+  }, [user?.email]);
 
   const toggleView = () => {
     setViewMode((prev) => (prev === "card" ? "table" : "card"));
@@ -93,7 +97,7 @@ const ManageEvents = () => {
             <tbody>
               {events.map((event, index) => (
                 <tr
-                  key={event.id}
+                  key={event._id}
                   className="hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
                 >
                   <td>{index + 1}</td>
@@ -105,7 +109,7 @@ const ManageEvents = () => {
                   <td>{event.location || "N/A"}</td>
                   <td className="flex gap-2">
                     <Link
-                      to="/updateEvent"
+                      to={`/updateEvent/${event._id}`}
                       className="text-sm px-3 py-1 rounded-lg bg-blue-500 hover:bg-blue-400 text-white transition-all"
                     >
                       <FaEdit className="inline mr-1" /> Update
@@ -137,7 +141,7 @@ const ManageEvents = () => {
               >
                 <div className="absolute top-3 right-3 flex gap-2">
                   <Link
-                    to="/updateEvent"
+                    to={`/updateEvent/${event._id}`}
                     className="text-blue-500 hover:text-blue-400 transition-colors"
                     title="Update"
                   >

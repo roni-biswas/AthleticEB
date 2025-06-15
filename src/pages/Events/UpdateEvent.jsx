@@ -10,16 +10,58 @@ import {
 import Lottie from "lottie-react";
 import eventAnimation from "../../assets/animation/update-event.json";
 import useAuth from "../../hooks/useAuth";
+import { useLoaderData, useNavigate } from "react-router";
+import Swal from "sweetalert2";
+import axios from "axios";
 
 const UpdateEvent = () => {
   const { user } = useAuth();
+  const { _id, eventName, eventType, eventDate, description, image, location } =
+    useLoaderData() || {};
+  const navigate = useNavigate();
 
-  const handleCreate = (e) => {
+  const handleCreate = async (e) => {
     e.preventDefault();
     const form = e.target;
     const formData = new FormData(form);
-    const UpdateEventFormData = Object.fromEntries(formData.entries());
-    console.log(UpdateEventFormData);
+    const updatedEvent = Object.fromEntries(formData.entries());
+
+    // Add current user info
+    updatedEvent.creatorEmail = user?.email;
+    updatedEvent.creatorName = user?.displayName;
+
+    try {
+      const res = await axios.put(
+        `${import.meta.env.VITE_BASE_URL}/events/${_id}`,
+        updatedEvent
+      );
+
+      if (res.data.modifiedCount > 0) {
+        Swal.fire({
+          icon: "success",
+          title: "Event Updated",
+          text: "The event has been successfully updated!",
+          confirmButtonColor: "#3085d6",
+        });
+        form.reset();
+        navigate("/manageEvents");
+      } else {
+        Swal.fire({
+          icon: "warning",
+          title: "No Changes Detected",
+          text: "Event was not updated.",
+          confirmButtonColor: "#ffc107",
+        });
+      }
+    } catch (error) {
+      console.error("Update failed:", error);
+      Swal.fire({
+        icon: "error",
+        title: "Error",
+        text: "Something went wrong while updating the event.",
+        confirmButtonColor: "#d33",
+      });
+    }
   };
 
   return (
@@ -48,7 +90,8 @@ const UpdateEvent = () => {
                 <FaTag className="mr-2" /> Event Name
               </label>
               <input
-                name="name"
+                name="eventName"
+                defaultValue={eventName}
                 type="text"
                 placeholder="Event Name"
                 className="input input-bordered w-full bg-gray-800 text-white"
@@ -62,8 +105,8 @@ const UpdateEvent = () => {
                 <FaTag className="mr-2" /> Event Type
               </label>
               <select
-                name="type"
-                defaultValue=""
+                name="eventType"
+                defaultValue={eventType}
                 className="select select-bordered w-full bg-gray-800 text-white"
                 required
               >
@@ -87,7 +130,8 @@ const UpdateEvent = () => {
                 <FaCalendarAlt className="mr-2" /> Event Date
               </label>
               <input
-                name="date"
+                name="eventDate"
+                defaultValue={eventDate}
                 type="date"
                 className="input input-bordered w-full bg-gray-800 text-white"
                 required
@@ -101,6 +145,7 @@ const UpdateEvent = () => {
               </label>
               <textarea
                 name="description"
+                defaultValue={description}
                 rows="3"
                 placeholder="Event Description"
                 className="textarea textarea-bordered w-full bg-gray-800 text-white"
@@ -115,6 +160,7 @@ const UpdateEvent = () => {
               </label>
               <input
                 name="image"
+                defaultValue={image}
                 type="url"
                 placeholder="https://example.com/image.jpg"
                 className="input input-bordered w-full bg-gray-800 text-white"
@@ -128,6 +174,7 @@ const UpdateEvent = () => {
               </label>
               <input
                 name="location"
+                defaultValue={location}
                 type="text"
                 placeholder="Enter event location"
                 className="input input-bordered w-full bg-gray-800 text-white"
@@ -145,6 +192,7 @@ const UpdateEvent = () => {
                   type="text"
                   name="creatorName"
                   defaultValue={user?.displayName || ""}
+                  disabled
                   readOnly
                   className="input input-bordered w-full  text-gray-500"
                 />
@@ -157,6 +205,7 @@ const UpdateEvent = () => {
                   type="email"
                   name="creatorEmail"
                   defaultValue={user?.email || ""}
+                  disabled
                   readOnly
                   className="input input-bordered w-full  text-gray-500"
                 />

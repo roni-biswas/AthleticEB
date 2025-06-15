@@ -60,12 +60,15 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: "updateEvent",
+        path: "updateEvent/:id",
+        loader: ({ params }) =>
+          fetch(`${import.meta.env.VITE_BASE_URL}/events/${params.id}`),
         element: (
           <PrivateRoute>
             <UpdateEvent />
           </PrivateRoute>
         ),
+        hydrateFallbackElement: <Loading />,
       },
 
       // auth related
