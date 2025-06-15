@@ -63,22 +63,43 @@ const Register = () => {
       return;
     }
     // create user in the firebase
-    createUser(email, password).then((result) => {
-      updateUser({ displayName: name, photoURL: photo })
-        .then(() => {
-          setUser({ ...result?.user, displayName: name, photoURL: photo });
-          Swal.fire({
-            icon: "success",
-            title: "Your account is created.",
-            showConfirmButton: false,
-            timer: 1500,
+    createUser(email, password)
+      .then((result) => {
+        updateUser({ displayName: name, photoURL: photo })
+          .then(() => {
+            setUser({ ...result?.user, displayName: name, photoURL: photo });
+            Swal.fire({
+              icon: "success",
+              title: "Your account is created.",
+              showConfirmButton: false,
+              timer: 1500,
+            });
+            navigate("/");
+          })
+          .catch((error) => {
+            Swal.fire({
+              icon: "error",
+              title: "Profile Update Failed",
+              text: error.message,
+            });
           });
-          navigate("/");
-        })
-        .catch((error) => {
-          console.log(error);
-        });
-    });
+      })
+      .catch((error) => {
+        // Errors from createUser (like email-already-in-use)
+        if (error.code === "auth/email-already-in-use") {
+          Swal.fire({
+            icon: "error",
+            title: "Email Already in Use",
+            text: "Please try signing in or use a different email.",
+          });
+        } else {
+          Swal.fire({
+            icon: "error",
+            title: "Registration Failed",
+            text: error.message,
+          });
+        }
+      });
   };
 
   return (

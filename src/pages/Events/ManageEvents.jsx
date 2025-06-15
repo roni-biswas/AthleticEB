@@ -11,14 +11,28 @@ import {
 } from "react-icons/fa";
 import { dummyBookings } from "../../dummyData/dummyData";
 import { Link } from "react-router";
+import useAuth from "../../hooks/useAuth";
 
+const myEventsPromise = (email) => {
+  return fetch(`http://localhost:3000/my-events?email=${email}`).then((res) =>
+    res.json()
+  );
+};
 const ManageEvents = () => {
+  const { user } = useAuth();
   const [events, setEvents] = useState([]);
   const [viewMode, setViewMode] = useState("card");
 
   useEffect(() => {
-    setEvents(dummyBookings); // Replace with actual events fetch
-  }, []);
+    if (!user?.email) return;
+    myEventsPromise(user.email)
+      .then((data) => {
+        setEvents(data);
+      })
+      .catch((error) => {
+        console.error("Error fetching events:", error);
+      });
+  }, [user]);
 
   const toggleView = () => {
     setViewMode((prev) => (prev === "card" ? "table" : "card"));
@@ -70,8 +84,8 @@ const ManageEvents = () => {
               <tr>
                 <th>#</th>
                 <th>Event</th>
+                <th>Type</th>
                 <th>Date</th>
-                <th>Creator</th>
                 <th>Location</th>
                 <th>Actions</th>
               </tr>
@@ -86,8 +100,8 @@ const ManageEvents = () => {
                   <td className="font-semibold text-orange-600 dark:text-orange-300">
                     {event.eventName}
                   </td>
+                  <td>{event.eventType}</td>
                   <td>{event.eventDate}</td>
-                  <td>{event.creatorName}</td>
                   <td>{event.location || "N/A"}</td>
                   <td className="flex gap-2">
                     <Link

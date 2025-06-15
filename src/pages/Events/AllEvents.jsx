@@ -22,8 +22,17 @@ const AllEvents = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [search, setSearch] = useState("");
   const [isLoading, setIsLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 6;
 
-  // Fetch events
+  const totalPages = Math.ceil(filteredEvents.length / itemsPerPage);
+
+  const paginatedEvents = useMemo(() => {
+    const start = (currentPage - 1) * itemsPerPage;
+    const end = start + itemsPerPage;
+    return filteredEvents.slice(start, end);
+  }, [filteredEvents, currentPage]);
+
   useEffect(() => {
     const fetchEvents = async () => {
       try {
@@ -39,7 +48,6 @@ const AllEvents = () => {
     fetchEvents();
   }, []);
 
-  // Filter on search
   useEffect(() => {
     const lowerSearch = searchTerm.toLowerCase();
     const filtered = events.filter((event) => {
@@ -48,9 +56,9 @@ const AllEvents = () => {
       return name.includes(lowerSearch) || location.includes(lowerSearch);
     });
     setFilteredEvents(filtered);
+    setCurrentPage(1);
   }, [searchTerm, events]);
 
-  // Debounce search
   const debouncedSearch = useMemo(
     () =>
       debounce((value) => {
@@ -64,7 +72,6 @@ const AllEvents = () => {
     debouncedSearch(e.target.value);
   };
 
-  // Highlight search match
   const highlightMatch = (text, query) => {
     if (!text) return "";
     if (!query) return text;
@@ -80,14 +87,12 @@ const AllEvents = () => {
     );
   };
 
-  // Show loading spinner
   if (isLoading || loading) {
     return <Loading />;
   }
 
   return (
     <section className="min-h-screen bg-white dark:bg-gray-900 py-28 px-4 md:px-12 lg:px-16 xl:px-24 transition-colors">
-      {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -99,7 +104,6 @@ const AllEvents = () => {
         </h2>
 
         <div className="flex gap-2 items-center w-full md:w-auto">
-          {/* Search Field */}
           <div className="relative w-full max-w-sm">
             <input
               type="text"
@@ -111,7 +115,6 @@ const AllEvents = () => {
             <FaSearch className="absolute top-3 left-3 text-gray-400" />
           </div>
 
-          {/* Toggle Button */}
           <button
             onClick={() =>
               setViewMode((prev) => (prev === "card" ? "table" : "card"))
@@ -131,11 +134,10 @@ const AllEvents = () => {
         </div>
       </motion.div>
 
-      {/* Card View */}
       {viewMode === "card" ? (
-        filteredEvents.length > 0 ? (
+        paginatedEvents.length > 0 ? (
           <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-            {filteredEvents.map((event) => (
+            {paginatedEvents.map((event) => (
               <motion.div
                 key={event._id || event.id}
                 whileHover={{ scale: 1.02 }}
@@ -178,8 +180,7 @@ const AllEvents = () => {
             <span className="font-semibold">"{searchTerm}"</span>
           </div>
         )
-      ) : filteredEvents.length > 0 ? (
-        // Table View
+      ) : paginatedEvents.length > 0 ? (
         <div className="overflow-x-auto">
           <table className="table table-zebra border border-gray-200 dark:border-gray-700 text-gray-700">
             <thead className="bg-gray-100 text-orange-600 dark:text-orange-400">
@@ -187,24 +188,24 @@ const AllEvents = () => {
                 <th>#</th>
                 <th>Event</th>
                 <th>Date</th>
+                <th>Creator Name</th>
                 <th>Location</th>
-                <th>creatorName</th>
                 <th>Action</th>
               </tr>
             </thead>
             <tbody>
-              {filteredEvents.map((event, index) => (
+              {paginatedEvents.map((event, index) => (
                 <tr
                   key={event._id || event.id}
                   className="hover:bg-gray-100 dark:hover:bg-gray-800"
                 >
-                  <td>{index + 1}</td>
+                  <td>{(currentPage - 1) * itemsPerPage + index + 1}</td>
                   <td className="font-medium">
                     {highlightMatch(event.eventName, searchTerm)}
                   </td>
                   <td>{event.eventDate}</td>
-                  <td>{highlightMatch(event.location, searchTerm)}</td>
                   <td>{event.creatorName}</td>
+                  <td>{highlightMatch(event.location, searchTerm)}</td>
                   <td>
                     <Link
                       to={`/eventDetails/${event._id}`}
@@ -222,6 +223,45 @@ const AllEvents = () => {
         <div className="text-center text-gray-500 dark:text-gray-400 mt-12">
           No events found matching{" "}
           <span className="font-semibold">"{searchTerm}"</span>
+        </div>
+      )}
+
+      {/* Pagination UI */}
+      {filteredEvents.length > itemsPerPage && (
+        <div className="flex justify-center mt-10">
+          <div className="flex gap-2 flex-wrap items-center">
+            <button
+              className="btn btn-sm shadow-none px-4 bg-base-200 text-gray-700 dark:bg-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-700"
+              disabled={currentPage === 1}
+              onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+            >
+              Prev
+            </button>
+
+            {Array.from({ length: totalPages }, (_, i) => (
+              <button
+                key={i}
+                className={`btn btn-sm shadow-none px-4 border transition-colors duration-200 ${
+                  currentPage === i + 1
+                    ? "bg-orange-500 text-white border-orange-500 hover:bg-orange-600"
+                    : "bg-base-100 text-gray-700 dark:bg-gray-800 dark:text-gray-200 border-gray-300 dark:border-gray-600 hover:bg-gray-200 dark:hover:bg-gray-700"
+                }`}
+                onClick={() => setCurrentPage(i + 1)}
+              >
+                {i + 1}
+              </button>
+            ))}
+
+            <button
+              className="btn btn-sm shadow-none px-4 bg-base-200 text-gray-700 dark:bg-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-700"
+              disabled={currentPage === totalPages}
+              onClick={() =>
+                setCurrentPage((prev) => Math.min(prev + 1, totalPages))
+              }
+            >
+              Next
+            </button>
+          </div>
         </div>
       )}
     </section>
