@@ -11,6 +11,7 @@ import {
 } from "react-icons/fa";
 import { Link } from "react-router";
 import useAuth from "../../hooks/useAuth";
+import Swal from "sweetalert2";
 
 const myEventsPromise = (email) => {
   return fetch(
@@ -40,6 +41,41 @@ const ManageEvents = () => {
 
   const toggleView = () => {
     setViewMode((prev) => (prev === "card" ? "table" : "card"));
+  };
+
+  // delete event
+  const handleDelete = async (id) => {
+    const result = await Swal.fire({
+      title: "Are you sure?",
+      text: "You won't be able to revert this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#d33",
+      cancelButtonColor: "#3085d6",
+      confirmButtonText: "Yes, delete it!",
+    });
+
+    if (result.isConfirmed) {
+      try {
+        const res = await fetch(
+          `${import.meta.env.VITE_BASE_URL}/events/${id}`,
+          {
+            method: "DELETE",
+          }
+        );
+
+        const data = await res.json();
+        if (data.deletedCount > 0) {
+          // Filter out deleted event
+          setEvents((prev) => prev.filter((event) => event._id !== id));
+
+          Swal.fire("Deleted!", "Your event has been deleted.", "success");
+        }
+      } catch (error) {
+        console.error("Delete error:", error);
+        Swal.fire("Error!", "Failed to delete the event.", "error");
+      }
+    }
   };
 
   return (
@@ -114,7 +150,10 @@ const ManageEvents = () => {
                     >
                       <FaEdit className="inline mr-1" /> Update
                     </Link>
-                    <button className="text-sm px-3 py-1 rounded-lg bg-red-500 hover:bg-red-400 text-white transition-all">
+                    <button
+                      onClick={() => handleDelete(event._id)}
+                      className="text-sm px-3 py-1 rounded-lg bg-red-500 hover:bg-red-400 text-white transition-all"
+                    >
                       <FaTrash className="inline mr-1" /> Delete
                     </button>
                   </td>
@@ -148,6 +187,7 @@ const ManageEvents = () => {
                     <FaEdit />
                   </Link>
                   <button
+                    onClick={() => handleDelete(event._id)}
                     className="text-red-500 hover:text-red-400 transition-colors"
                     title="Delete"
                   >
