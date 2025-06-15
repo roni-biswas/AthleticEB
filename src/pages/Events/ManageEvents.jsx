@@ -65,7 +65,7 @@ const ManageEvents = () => {
         );
 
         const data = await res.json();
-        if (data.deletedCount > 0) {
+        if (data.eventDelete?.deletedCount > 0) {
           // Filter out deleted event
           setEvents((prev) => prev.filter((event) => event._id !== id));
 

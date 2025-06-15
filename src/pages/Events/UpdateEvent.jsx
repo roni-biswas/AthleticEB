@@ -20,7 +20,7 @@ const UpdateEvent = () => {
     useLoaderData() || {};
   const navigate = useNavigate();
 
-  const handleCreate = async (e) => {
+  const handleUpdate = async (e) => {
     e.preventDefault();
     const form = e.target;
     const formData = new FormData(form);
@@ -36,7 +36,11 @@ const UpdateEvent = () => {
         updatedEvent
       );
 
-      if (res.data.modifiedCount > 0) {
+      const updated =
+        res.data.eventUpdate?.modifiedCount > 0 ||
+        res.data.bookingUpdate?.modifiedCount > 0;
+
+      if (updated) {
         Swal.fire({
           icon: "success",
           title: "Event Updated",
@@ -83,7 +87,7 @@ const UpdateEvent = () => {
             Update Event
           </h2>
 
-          <form onSubmit={handleCreate} className="space-y-4">
+          <form onSubmit={handleUpdate} className="space-y-4">
             {/* Event Name */}
             <div className="form-control">
               <label className="label text-gray-400">
