@@ -26,7 +26,7 @@ const sports = [
 
 const PopularSports = () => (
   <section className="bg-gray-950 py-16 text-white">
-    <div className="max-w-6xl mx-auto px-4 text-center">
+    <div className="max-w-screen-7xl mx-auto text-center px-4 md:px-12 lg:px-16 xl:px-24">
       <h2 className="text-3xl md:text-4xl font-bold mb-10 text-orange-500">
         Popular Sports
       </h2>

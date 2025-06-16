@@ -12,6 +12,7 @@ import UpdateEvent from "../pages/Events/UpdateEvent";
 import NotFound from "../pages/NotFound/NotFound";
 import PrivateRoute from "./PrivateRoute";
 import Loading from "../components/Loading";
+import BookEvent from "../pages/BookEvent/BookEvent";
 
 const router = createBrowserRouter([
   {
@@ -26,6 +27,23 @@ const router = createBrowserRouter([
         path: "all-events",
         Component: AllEvents,
       },
+      // private route
+      {
+        path: "book-event",
+        element: (
+          <PrivateRoute>
+            <BookEvent />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "create-event",
+        element: (
+          <PrivateRoute>
+            <CreateEvent />
+          </PrivateRoute>
+        ),
+      },
       {
         path: "eventDetails/:id",
         loader: ({ params }) =>
@@ -36,16 +54,6 @@ const router = createBrowserRouter([
           </PrivateRoute>
         ),
         hydrateFallbackElement: <Loading />,
-      },
-
-      // private route
-      {
-        path: "create-event",
-        element: (
-          <PrivateRoute>
-            <CreateEvent />
-          </PrivateRoute>
-        ),
       },
       {
         path: "myBookings",

@@ -47,6 +47,11 @@ const NavBar = () => {
   const privetLinks = (
     <>
       <li>
+        <NavLink to="/book-event" className={navLinkClass}>
+          Book Event
+        </NavLink>
+      </li>
+      <li>
         <NavLink to="/create-event" className={navLinkClass}>
           Create Event
         </NavLink>

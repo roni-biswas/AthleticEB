@@ -41,8 +41,21 @@ const SignIn = () => {
           navigate(`${location.state ? location.state : "/"}`);
         }
       })
-      .catch((err) => {
-        console.log(err);
+      .catch((error) => {
+        // Errors from createUser (like email-already-in-use)
+        if (error.code === "auth/invalid-credential") {
+          Swal.fire({
+            icon: "error",
+            title: "Email/Password is Invalid",
+            text: "Please try signing in or use a different email/password.",
+          });
+        } else {
+          Swal.fire({
+            icon: "error",
+            title: "Sign in Failed",
+            text: error.message,
+          });
+        }
       });
   };
 
