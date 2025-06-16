@@ -10,22 +10,22 @@ import {
 } from "react-icons/fa";
 import { Link } from "react-router";
 import useAuth from "../../hooks/useAuth";
-import axios from "axios";
+import Loading from "../../components/Loading";
+import useAxiosSecure from "../../hooks/useAxiosSecure";
 
 const BookEvent = () => {
   const { user } = useAuth();
   const [bookings, setBookings] = useState([]);
   const [viewMode, setViewMode] = useState("card");
   const [loading, setLoading] = useState(true);
+  const axiosSecure = useAxiosSecure();
 
   useEffect(() => {
     const fetchMyEventBookings = async () => {
       try {
-        const res = await axios.get(
-          `${import.meta.env.VITE_BASE_URL}/bookings-for-my-events?email=${
-            user?.email
-          }`
-        );
+        const res = await axiosSecure.get("/bookings-for-my-events", {
+          params: { email: user?.email },
+        });
         setBookings(res.data || []);
       } catch (err) {
         console.error("Error fetching my event bookings:", err);
@@ -73,9 +73,7 @@ const BookEvent = () => {
       </motion.div>
 
       {loading ? (
-        <p className="text-center text-gray-500 dark:text-gray-400 text-lg">
-          Loading...
-        </p>
+        <Loading />
       ) : bookings.length === 0 ? (
         <motion.p
           initial={{ opacity: 0 }}

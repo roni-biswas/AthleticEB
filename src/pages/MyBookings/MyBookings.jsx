@@ -12,27 +12,28 @@ import useAuth from "../../hooks/useAuth";
 import axios from "axios";
 import Swal from "sweetalert2";
 import Loading from "../../components/Loading";
+import useAxiosSecure from "../../hooks/useAxiosSecure";
 
 const MyBookings = () => {
   const { user } = useAuth();
   const [bookings, setBookings] = useState([]);
   const [viewMode, setViewMode] = useState("card");
+  const axiosSecure = useAxiosSecure();
 
   useEffect(() => {
     const fetchBookings = async () => {
       try {
-        const res = await fetch(
-          `${import.meta.env.VITE_BASE_URL}/bookings?email=${user?.email}`
-        );
-        const data = await res.json();
-        setBookings(data);
+        const res = await axiosSecure.get("/bookings", {
+          params: { email: user.email },
+        });
+        setBookings(res.data);
       } catch (err) {
         console.error("Failed to load bookings", err);
       }
     };
 
     if (user?.email) fetchBookings();
-  }, [user?.email]);
+  }, [user?.email, axiosSecure]);
 
   const toggleView = () => {
     setViewMode((prev) => (prev === "card" ? "table" : "card"));

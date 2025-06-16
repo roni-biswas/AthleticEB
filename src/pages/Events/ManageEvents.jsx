@@ -12,32 +12,30 @@ import {
 import { Link } from "react-router";
 import useAuth from "../../hooks/useAuth";
 import Swal from "sweetalert2";
-
-const myEventsPromise = (email) => {
-  return fetch(
-    `${import.meta.env.VITE_BASE_URL}/my-events?email=${email}`
-  ).then((res) => res.json());
-};
+import useAxiosSecure from "../../hooks/useAxiosSecure";
 
 const ManageEvents = () => {
   const { user } = useAuth();
   const [events, setEvents] = useState([]);
   const [viewMode, setViewMode] = useState("card");
+  const axiosSecure = useAxiosSecure();
 
   useEffect(() => {
     if (!user?.email) return;
 
     const fetchEvents = async () => {
       try {
-        const data = await myEventsPromise(user.email);
-        setEvents(data);
+        const res = await axiosSecure.get("/my-events", {
+          params: { email: user?.email },
+        });
+        setEvents(res.data);
       } catch (error) {
         console.error("Error fetching events:", error);
       }
     };
 
     fetchEvents();
-  }, [user?.email]);
+  }, [user, axiosSecure]);
 
   const toggleView = () => {
     setViewMode((prev) => (prev === "card" ? "table" : "card"));
