@@ -22,10 +22,12 @@ const router = createBrowserRouter([
       {
         index: true,
         Component: Home,
+        handle: { title: "Home" },
       },
       {
         path: "all-events",
         Component: AllEvents,
+        handle: { title: "All Events" },
       },
       // private route
       {
@@ -35,6 +37,7 @@ const router = createBrowserRouter([
             <BookEvent />
           </PrivateRoute>
         ),
+        handle: { title: "Book Event" },
       },
       {
         path: "create-event",
@@ -43,6 +46,7 @@ const router = createBrowserRouter([
             <CreateEvent />
           </PrivateRoute>
         ),
+        handle: { title: "Create my event" },
       },
       {
         path: "eventDetails/:id",
@@ -54,6 +58,7 @@ const router = createBrowserRouter([
           </PrivateRoute>
         ),
         hydrateFallbackElement: <Loading />,
+        handle: { title: "Event Details" },
       },
       {
         path: "myBookings",
@@ -62,6 +67,7 @@ const router = createBrowserRouter([
             <MyBookings />
           </PrivateRoute>
         ),
+        handle: { title: "My Bookings" },
       },
       {
         path: "manageEvents",
@@ -70,6 +76,7 @@ const router = createBrowserRouter([
             <ManageEvents />
           </PrivateRoute>
         ),
+        handle: { title: "Manage your Events" },
       },
       {
         path: "updateEvent/:id",
@@ -81,16 +88,19 @@ const router = createBrowserRouter([
           </PrivateRoute>
         ),
         hydrateFallbackElement: <Loading />,
+        handle: { title: "Update your Event" },
       },
 
       // auth related
       {
         path: "signIn",
         Component: SignIn,
+        handle: { title: "Login Page" },
       },
       {
         path: "register",
         Component: Register,
+        handle: { title: "Register Page" },
       },
     ],
   },

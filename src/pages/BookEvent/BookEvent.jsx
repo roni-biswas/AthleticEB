@@ -37,7 +37,7 @@ const BookEvent = () => {
     if (user?.email) {
       fetchMyEventBookings();
     }
-  }, [user?.email]);
+  }, [user?.email, axiosSecure]);
 
   const toggleView = () => {
     setViewMode((prev) => (prev === "card" ? "table" : "card"));
@@ -160,7 +160,7 @@ const BookEvent = () => {
                 </p>
                 <p className="text-sm text-gray-600 dark:text-gray-400 flex items-center gap-2">
                   <FaUser className="text-orange-500" />
-                  {booking.userEmail}
+                  {booking.participantName}
                 </p>
                 <p className="text-sm text-gray-600 dark:text-gray-400 flex items-center gap-2">
                   <FaMapMarkerAlt className="text-orange-500" />

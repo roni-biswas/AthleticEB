@@ -11,7 +11,6 @@ import {
 import useAuth from "../../hooks/useAuth";
 import axios from "axios";
 import Swal from "sweetalert2";
-import Loading from "../../components/Loading";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 
 const MyBookings = () => {
