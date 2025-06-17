@@ -1,12 +1,67 @@
-# React + Vite
+# 🏅 Athletic Event Booking Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern and interactive web application for browsing, booking, and managing athletic events across various sports categories.
 
-Currently, two official plugins are available:
+🌐 **Live URL**: [https://athletic-event-booking.web.app/](https://athletic-event-booking.web.app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## Expanding the ESLint configuration
+## 📌 Project Purpose
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The **Athletic Event Booking Platform** is designed to connect sports enthusiasts with local and national athletic events. Users can explore various events, book participation slots, view their bookings, and even manage events they’ve created. Built using the latest front-end technologies with a focus on performance, aesthetics, and user experience.
+
+---
+
+## ✨ Key Features
+
+- 🔐 **JWT Authentication** using Firebase and HTTP-only cookies
+- 🏃 **Explore Events** by category like Cricket, Football, Swimming, Sprinting, etc.
+- 📅 **Event Booking System** with real-time availability
+- 🧑‍💼 **Manage Events** for creators (edit, delete, view participants)
+- 📃 **User Dashboard** to manage personal bookings and events
+- 🔍 **Search & Filter** events dynamically with debounce for better UX
+- 💫 **Animated UI** using Framer Motion and Lottie animations
+- 📱 **Responsive Design** for mobile and desktop devices
+- 📊 **Toggle View** (Table or Card) for browsing events/bookings
+- ⏳ **Countdown Timer** for upcoming events
+
+---
+
+## 🛠️ Tech Stack & Dependencies
+
+### Frontend
+
+- **React** `^19.1.0`
+- **React Router** `^7.6.2`
+- **Tailwind CSS** `^4.1.8`
+- **DaisyUI** `^5.0.43`
+- **Axios** `^1.9.0`
+
+### Animations
+
+- **Framer Motion** `^12.17.0`
+- **Lottie React** `^2.4.1`
+- **React Awesome Reveal** `^4.3.1`
+
+### Firebase
+
+- **Firebase** `^11.9.1` – Authentication & Hosting
+
+### UI/UX Enhancements
+
+- **React Countdown** `^2.3.6`
+- **React Icons** `^5.5.0`
+- **Swiper** `^11.2.8` – For responsive carousels
+- **SweetAlert2** `^11.22.0` – Stylish alert messages
+- **Lodash Debounce** `^4.0.8` – Optimized search functionality
+
+---
+
+### Backend
+
+- **Express.js**
+- **MongoDB**
+
+---
+
+Feel free to clone the repository, contribute, and help make hobby-based communities more accessible for everyone!
