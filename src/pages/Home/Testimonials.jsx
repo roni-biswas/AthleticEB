@@ -23,11 +23,12 @@ const testimonials = [
 ];
 
 const Testimonials = () => (
-  <section className="bg-gray-900 py-16 text-white">
-    <div className="max-w-5xl mx-auto px-4 text-center">
-      <h2 className="text-3xl md:text-4xl font-bold mb-10 text-orange-500">
+  <section className="bg-gradient-to-br from-[#1e1b4b] via-[#312e81] to-[#1e1b4b] py-16 text-white">
+    <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 className="text-3xl md:text-4xl font-bold text-orange-400 mb-12">
         What Participants Say
       </h2>
+
       <div className="grid gap-8 md:grid-cols-3">
         {testimonials.map((t, i) => (
           <motion.div
@@ -36,15 +37,15 @@ const Testimonials = () => (
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: i * 0.2 }}
             viewport={{ once: true }}
-            className="bg-gray-800 p-6 rounded-xl shadow-md text-left flex flex-col justify-between h-full"
+            className="bg-indigo-900 text-left p-6 rounded-xl shadow-lg hover:shadow-orange-400/30 transition-all flex flex-col justify-between h-full"
           >
-            <div className="space-y-3">
-              <FaQuoteLeft className="text-orange-400 text-2xl" />
-              <p className="italic min-h-[80px] flex items-center">
+            <div className="space-y-4">
+              <FaQuoteLeft className="text-orange-400 text-3xl" />
+              <p className="italic leading-relaxed text-gray-200">
                 "{t.quote}"
               </p>
             </div>
-            <div className="pt-4 mt-6 border-t border-gray-700">
+            <div className="pt-5 mt-6 border-t border-indigo-700">
               <p className="font-bold text-orange-300">{t.name}</p>
               <p className="text-sm text-gray-400">{t.role}</p>
             </div>

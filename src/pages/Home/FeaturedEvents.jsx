@@ -34,9 +34,9 @@ const FeaturedEvents = () => {
   }, []);
 
   return (
-    <section className="bg-gray-950 text-white py-16">
-      <div className="max-w-screen-7xl mx-auto text-center px-4 md:px-12 lg:px-16 xl:px-24">
-        <h2 className="text-3xl md:text-4xl font-bold text-orange-500 mb-10">
+    <section className="bg-gradient-to-br from-[#1e1b4b] via-[#312e81] to-[#1e1b4b] text-white py-16">
+      <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 className="text-3xl md:text-4xl font-bold text-orange-400 mb-12 drop-shadow">
           Featured Events
         </h2>
 
@@ -51,7 +51,7 @@ const FeaturedEvents = () => {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.1, duration: 0.6 }}
-                  className="relative bg-gray-900 p-6 rounded-xl shadow-md hover:shadow-orange-500/30 transition-all duration-300"
+                  className="flex flex-col justify-between bg-indigo-900 p-6 rounded-xl shadow-md hover:shadow-orange-300/30 transition-all duration-300 relative"
                 >
                   {isComingSoon(event.eventDate) && (
                     <span className="absolute top-3 right-3 bg-orange-500 text-white text-xs font-semibold px-3 py-1 rounded-full animate-pulse z-10">
@@ -59,30 +59,29 @@ const FeaturedEvents = () => {
                     </span>
                   )}
 
-                  <h3 className="text-xl font-semibold text-orange-400 mb-2">
-                    {event.eventName}
-                  </h3>
-
-                  <div className="flex items-center text-sm text-gray-300 mb-2">
-                    <FaCalendarAlt className="mr-2 text-orange-500" />
-                    {new Date(event.eventDate).toLocaleDateString("en-GB")}
-                  </div>
-
-                  <div className="flex items-center text-sm text-gray-300 mb-3">
-                    <FaMapMarkerAlt className="mr-2 text-orange-500" />
-                    {event.location}
-                  </div>
-
-                  <div className="text-sm text-gray-400 mb-4">
-                    <span className="font-semibold text-orange-300">
-                      Starts In:{" "}
-                    </span>
-                    <Countdown date={new Date(event.eventDate)} />
+                  <div className="mb-4 text-left">
+                    <h3 className="text-xl font-semibold text-orange-300 mb-2">
+                      {event.eventName}
+                    </h3>
+                    <div className="flex items-center text-sm text-gray-300 mb-1">
+                      <FaCalendarAlt className="mr-2 text-orange-400" />
+                      {new Date(event.eventDate).toLocaleDateString("en-GB")}
+                    </div>
+                    <div className="flex items-center text-sm text-gray-300 mb-3">
+                      <FaMapMarkerAlt className="mr-2 text-orange-400" />
+                      {event.location}
+                    </div>
+                    <div className="text-sm text-gray-400">
+                      <span className="font-semibold text-orange-300">
+                        Starts In:{" "}
+                      </span>
+                      <Countdown date={new Date(event.eventDate)} />
+                    </div>
                   </div>
 
                   <Link
                     to={`/eventDetails/${event._id || event.id}`}
-                    className="btn btn-sm bg-orange-500 hover:bg-orange-600 text-white font-medium transition-transform hover:scale-105"
+                    className="mt-auto block w-full bg-orange-500 hover:bg-orange-600 text-white py-2 px-4 rounded-md font-medium transition-transform hover:scale-105 text-center"
                   >
                     View Details
                   </Link>
@@ -96,11 +95,11 @@ const FeaturedEvents = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.6 }}
-          className="mt-12"
+          className="mt-14"
         >
           <Link
             to="/all-events"
-            className="btn btn-wide bg-transparent border border-orange-500 text-orange-500 hover:bg-orange-500 hover:text-white transition-all hover:scale-105 duration-300"
+            className="inline-block border border-orange-500 text-orange-500 hover:bg-orange-500 hover:text-white px-6 py-2 rounded-md font-medium transition-all duration-300 hover:scale-105"
           >
             See All Events
           </Link>

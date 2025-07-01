@@ -1,11 +1,11 @@
 import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination, Navigation } from "swiper/modules";
+import { Autoplay, Navigation } from "swiper/modules";
 import { motion } from "framer-motion";
-import { FaCalendarAlt, FaRunning } from "react-icons/fa";
+import { FaCalendarAlt } from "react-icons/fa";
+import { RiScrollToBottomLine } from "react-icons/ri";
 import Countdown from "react-countdown";
 import "swiper/css";
-import "swiper/css/pagination";
 import "swiper/css/navigation";
 
 import banner1 from "../../assets/banner1.jpg";
@@ -35,11 +35,10 @@ const banners = [
 
 const Hero = () => {
   return (
-    <section className="bg-gray-950 text-white h-screen w-full overflow-hidden relative">
+    <section className="relative w-full h-screen overflow-hidden">
       <Swiper
-        modules={[Autoplay, Pagination, Navigation]}
+        modules={[Autoplay, Navigation]}
         autoplay={{ delay: 6000 }}
-        pagination={{ clickable: true }}
         navigation
         loop
         className="w-full h-full"
@@ -47,50 +46,45 @@ const Hero = () => {
         {banners.map((banner, index) => (
           <SwiperSlide key={index}>
             <div
-              className="h-screen w-full bg-cover bg-center flex items-center justify-center relative"
+              className="h-screen w-full bg-cover bg-center relative flex items-center justify-center"
               style={{ backgroundImage: `url(${banner.img})` }}
             >
-              {/* Overlay */}
-              <div className="absolute inset-0 backdrop-blur-xs bg-gray-900/60 z-10" />
+              {/* Gradient Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-br from-[#1e1b4b]/80 via-[#312e81]/80 to-[#1e1b4b]/80 z-10" />
 
-              {/* Content */}
+              {/* Content Box */}
               <motion.div
-                initial={{ scale: 0.6, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 2 }}
-                className="absolute z-20 bg-gray-900 bg-opacity-70 p-6 md:p-10 rounded-xl text-center max-w-xl mx-4 space-y-4 shadow-xl"
+                initial={{ y: 50, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 1.5, ease: "easeOut" }}
+                className="relative z-20 mx-4 px-6 py-8 md:p-10 bg-indigo-900/90 rounded-xl text-center max-w-xl shadow-xl backdrop-blur-md"
               >
-                <h2 className="text-3xl md:text-5xl font-bold text-orange-500">
+                <h2 className="text-3xl md:text-4xl font-bold text-orange-400 mb-3">
                   {banner.title}
                 </h2>
-                <p className="text-base md:text-lg text-gray-200">
+                <p className="text-base md:text-lg text-gray-200 mb-4">
                   {banner.description}
                 </p>
 
-                <div className="flex items-center justify-center gap-2 text-sm text-gray-300">
-                  <FaCalendarAlt className="text-orange-400" />
+                <div className="flex justify-center items-center gap-2 text-sm text-gray-300 mb-2">
+                  <FaCalendarAlt className="text-orange-300" />
                   <span>{new Date(banner.date).toLocaleString()}</span>
                 </div>
 
-                <div className="text-sm text-orange-300">
+                <div className="text-sm text-orange-300 font-medium">
                   Starts in: <Countdown date={new Date(banner.date)} />
                 </div>
-
-                <button className="btn bg-orange-500 text-white font-semibold border-0 hover:bg-orange-600 transition-all hover:scale-105 mt-4 px-6 py-2 rounded-md shadow-md flex items-center gap-2">
-                  <FaRunning />
-                  Book Now
-                </button>
               </motion.div>
             </div>
           </SwiperSlide>
         ))}
       </Swiper>
 
-      {/* Swiper arrows style */}
+      {/* Swiper arrows color */}
       <style>
         {`
           .swiper-button-next, .swiper-button-prev {
-            color: #f97316; /* orange-500 */
+            color: #f97316;
             transition: transform 0.3s ease;
           }
           .swiper-button-next:hover, .swiper-button-prev:hover {
@@ -98,6 +92,15 @@ const Hero = () => {
           }
         `}
       </style>
+
+      {/* Scroll Icon */}
+      <motion.div
+        className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-30 text-orange-400"
+        animate={{ y: [0, -10, 0] }}
+        transition={{ repeat: Infinity, duration: 1.5 }}
+      >
+        <RiScrollToBottomLine size={28} />
+      </motion.div>
     </section>
   );
 };

@@ -4,6 +4,7 @@ import {
   FaUserAlt,
   FaEnvelope,
   FaMapMarkedAlt,
+  FaArrowLeft,
 } from "react-icons/fa";
 import useAuth from "../../hooks/useAuth";
 import { useLoaderData, useNavigate } from "react-router";
@@ -37,7 +38,6 @@ const EventDetails = () => {
     };
 
     try {
-      // Check if this user already booked the event
       const checkRes = await fetch(
         `${import.meta.env.VITE_BASE_URL}/bookings/check?eventId=${_id}&email=${
           user?.email
@@ -53,7 +53,6 @@ const EventDetails = () => {
         );
       }
 
-      // event booking
       const res = await fetch(`${import.meta.env.VITE_BASE_URL}/bookings`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -75,13 +74,22 @@ const EventDetails = () => {
   };
 
   return (
-    <section className="min-h-screen px-4 py-16 pt-28 bg-gray-100 dark:bg-gray-900 text-base-content transition-colors duration-300 flex justify-center items-start">
+    <section className="min-h-screen px-4 py-28 bg-white dark:bg-gray-900 text-base-content transition-colors duration-300 flex justify-center items-start">
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
         className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl max-w-5xl w-full p-6 lg:p-10 text-gray-800 dark:text-gray-100"
       >
+        {/* Step Back Button */}
+        <button
+          onClick={() => navigate(-1)}
+          className="flex items-center gap-2 text-orange-600 dark:text-orange-400 mb-6 hover:underline"
+          aria-label="Go Back"
+        >
+          <FaArrowLeft /> Back
+        </button>
+
         {/* Image & Title */}
         <div className="flex flex-col lg:flex-row gap-10">
           <img
@@ -121,9 +129,9 @@ const EventDetails = () => {
             Participant Info
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="form-control  md:flex items-center gap-2">
-              <label className="label text-gray-600 dark:text-gray-300">
-                <FaUserAlt className="mr-2" /> Name
+            <div className="form-control md:flex items-center gap-2">
+              <label className="label text-gray-600 dark:text-gray-300 flex items-center gap-2">
+                <FaUserAlt /> Name
               </label>
               <input
                 type="text"
@@ -132,12 +140,12 @@ const EventDetails = () => {
                 required
                 disabled
                 readOnly
-                className="input input-bordered bg-white dark:bg-gray-800 text-black dark:text-white"
+                className="input input-bordered w-full bg-white dark:bg-gray-800 text-black dark:text-white"
               />
             </div>
-            <div className="form-control  md:flex items-center gap-2">
-              <label className="label text-gray-600 dark:text-gray-300">
-                <FaEnvelope className="mr-2" /> Email
+            <div className="form-control md:flex items-center gap-2">
+              <label className="label text-gray-600 dark:text-gray-300 flex items-center gap-2">
+                <FaEnvelope /> Email
               </label>
               <input
                 type="email"
@@ -146,7 +154,7 @@ const EventDetails = () => {
                 disabled
                 required
                 readOnly
-                className="input input-bordered bg-white dark:bg-gray-800 text-black dark:text-white"
+                className="input input-bordered w-full bg-white dark:bg-gray-800 text-black dark:text-white"
               />
             </div>
           </div>

@@ -3,6 +3,7 @@ import Hero from "./Hero";
 import FeaturedEvents from "./FeaturedEvents";
 import PopularSports from "./PopularSports";
 import Testimonials from "./Testimonials";
+import Newsletter from "./Newsletter";
 
 const Home = () => {
   return (
@@ -11,6 +12,7 @@ const Home = () => {
       <FeaturedEvents />
       <PopularSports />
       <Testimonials />
+      <Newsletter />
     </div>
   );
 };

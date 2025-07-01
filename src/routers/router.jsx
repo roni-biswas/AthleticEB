@@ -13,6 +13,8 @@ import NotFound from "../pages/NotFound/NotFound";
 import PrivateRoute from "./PrivateRoute";
 import Loading from "../components/Loading";
 import BookEvent from "../pages/BookEvent/BookEvent";
+import About from "../pages/About/About";
+import Contact from "../pages/Contact/Contact";
 
 const router = createBrowserRouter([
   {
@@ -28,6 +30,16 @@ const router = createBrowserRouter([
         path: "all-events",
         Component: AllEvents,
         handle: { title: "All Events" },
+      },
+      {
+        path: "about",
+        Component: About,
+        handle: { title: "About Us" },
+      },
+      {
+        path: "contact",
+        Component: Contact,
+        handle: { title: "Contact Us" },
       },
       // private route
       {
