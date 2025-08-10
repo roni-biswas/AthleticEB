@@ -150,7 +150,7 @@ const MyBookings = () => {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+          className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
         >
           <AnimatePresence>
             {bookings.map((booking) => (
@@ -190,7 +190,7 @@ const MyBookings = () => {
                 <div className="mt-4 overflow-hidden rounded-xl">
                   <motion.img
                     whileHover={{ scale: 1.05 }}
-                    src={booking.image}
+                    src={booking?.image}
                     alt="event"
                     className="w-full h-40 object-cover border border-gray-300 dark:border-gray-800 rounded-xl transition-transform"
                   />
