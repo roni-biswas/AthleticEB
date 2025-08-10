@@ -41,12 +41,12 @@ const CreateEvent = () => {
   };
 
   return (
-    <section className="min-h-screen flex items-center justify-center bg-gray-900 px-4 py-20 pt-40 text-white">
+    <section className="min-h-screen flex items-center justify-center bg-white px-4 py-20 pt-40 text-white">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="bg-base-100 shadow-xl rounded-2xl p-8 max-w-6xl w-full flex flex-col lg:flex-row gap-10"
+        className="bg-gray-900 shadow-xl rounded-2xl p-8 max-w-6xl w-full flex flex-col lg:flex-row gap-10"
       >
         {/* Lottie Animation */}
         <div className="hidden lg:flex flex-1 justify-center">
