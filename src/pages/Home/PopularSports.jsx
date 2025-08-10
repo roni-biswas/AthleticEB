@@ -19,9 +19,9 @@ const sports = [
 ];
 
 const PopularSports = () => (
-  <section className="bg-gradient-to-br from-pink-500 via-purple-600 to-indigo-700 py-16 text-white transition-colors duration-500">
+  <section className="bg-[#1e293b] py-16 text-white transition-colors duration-500">
     <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 className="text-3xl md:text-4xl font-bold text-white mb-12 drop-shadow-md">
+      <h2 className="text-3xl md:text-4xl font-bold text-[#FFD166] mb-12 drop-shadow-md">
         Popular Sports
       </h2>
 
@@ -35,16 +35,19 @@ const PopularSports = () => (
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.4, delay: i * 0.1 }}
               viewport={{ once: true }}
-              className="bg-white/10 backdrop-blur-md p-6 rounded-xl shadow-lg hover:shadow-xl hover:shadow-orange-300/30 transition-transform hover:scale-105 group"
+              className="bg-[#0f172a] p-6 rounded-xl shadow-lg hover:shadow-[#FFD166]/30 
+                       transition-transform hover:scale-105 group border border-white/10"
             >
               <motion.div
                 whileHover={{ rotate: 12 }}
                 transition={{ type: "spring", stiffness: 300 }}
                 className="flex justify-center"
               >
-                <Icon className="text-3xl text-orange-300 group-hover:text-white transition-colors duration-300" />
+                <Icon className="text-3xl text-[#FFD166] group-hover:text-white transition-colors duration-300" />
               </motion.div>
-              <p className="mt-3 text-sm font-semibold">{sport.name}</p>
+              <p className="mt-3 text-sm font-semibold text-gray-200">
+                {sport.name}
+              </p>
             </motion.div>
           );
         })}
