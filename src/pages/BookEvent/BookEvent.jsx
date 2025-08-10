@@ -51,13 +51,13 @@ const BookEvent = () => {
         transition={{ duration: 0.5 }}
         className="flex items-center justify-between mb-6"
       >
-        <h2 className="text-4xl font-bold text-orange-500 dark:text-orange-400">
+        <h2 className="text-4xl font-bold text-[#FFD166] dark:text-[#FFD166]">
           My Event Bookings
         </h2>
         {bookings.length > 0 && (
           <button
             onClick={toggleView}
-            className="btn btn-sm btn-outline border-orange-500 text-orange-500 hover:bg-orange-500 hover:text-white"
+            className="btn btn-sm btn-outline border-[#FFD166] text-[#FFD166] hover:bg-[#FFD166] hover:text-white"
           >
             {viewMode === "card" ? (
               <>
@@ -78,7 +78,7 @@ const BookEvent = () => {
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="text-center text-red-500 text-xl font-semibold"
+          className="text-center text-[#FFD166] text-xl font-semibold"
         >
           This page is not applicable to you — it's for event creators to view
           bookings made by others.
@@ -90,7 +90,7 @@ const BookEvent = () => {
           className="overflow-x-auto"
         >
           <table className="table table-zebra text-gray-700 border border-gray-200 dark:border-gray-700">
-            <thead className="bg-gray-100 text-orange-600 dark:text-orange-400">
+            <thead className="bg-gray-100 text-[#FFD166] dark:text-[#FFD166]">
               <tr>
                 <th>#</th>
                 <th>Event</th>
@@ -108,7 +108,7 @@ const BookEvent = () => {
                   className="hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
                 >
                   <td>{index + 1}</td>
-                  <td className="font-semibold text-orange-600 dark:text-orange-300">
+                  <td className="font-semibold text-[#FFD166] dark:text-[#FFD166]">
                     {booking.eventName}
                   </td>
                   <td>{booking.eventType}</td>
@@ -142,7 +142,7 @@ const BookEvent = () => {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.8 }}
                 whileHover={{ scale: 1.03 }}
-                className="bg-base-100 shadow-xl rounded-2xl p-6 border border-gray-200 dark:border-gray-700 relative transition-transform hover:shadow-2xl hover:border-orange-400"
+                className="bg-base-100 shadow-xl rounded-2xl p-6 border border-gray-200 dark:border-gray-700 relative transition-transform hover:shadow-2xl hover:border-[#FFD166]"
               >
                 <Link
                   to={`/eventDetails/${booking.eventId}`}
@@ -151,19 +151,19 @@ const BookEvent = () => {
                 >
                   <FaEye size={20} />
                 </Link>
-                <h3 className="text-2xl font-semibold text-orange-600 dark:text-orange-400 mb-3">
+                <h3 className="text-2xl font-semibold text-[#FFD166] dark:text-[#FFD166] mb-3">
                   {booking.eventName}
                 </h3>
                 <p className="text-sm text-gray-600 dark:text-gray-400 flex items-center gap-2">
-                  <FaCalendarAlt className="text-orange-500" />
+                  <FaCalendarAlt className="text-[#FFD166]" />
                   {booking.eventDate}
                 </p>
                 <p className="text-sm text-gray-600 dark:text-gray-400 flex items-center gap-2">
-                  <FaUser className="text-orange-500" />
+                  <FaUser className="text-[#FFD166]" />
                   {booking.participantName}
                 </p>
                 <p className="text-sm text-gray-600 dark:text-gray-400 flex items-center gap-2">
-                  <FaMapMarkerAlt className="text-orange-500" />
+                  <FaMapMarkerAlt className="text-[#FFD166]" />
                   {booking.location || "N/A"}
                 </p>
               </motion.div>

@@ -76,12 +76,10 @@ const MyBookings = () => {
         transition={{ duration: 0.5 }}
         className="flex items-center justify-between mb-6"
       >
-        <h2 className="text-4xl font-bold text-orange-500 dark:text-orange-400">
-          My Bookings
-        </h2>
+        <h2 className="text-4xl font-bold text-[#FFD166]">My Bookings</h2>
         <button
           onClick={toggleView}
-          className="btn btn-sm btn-outline border-orange-500 text-orange-500 hover:bg-orange-500 hover:text-white"
+          className="btn btn-sm btn-outline border-[#FFD166] text-[#FFD166] hover:bg-[#FFD166] hover:text-white"
         >
           {viewMode === "card" ? (
             <>
@@ -99,7 +97,7 @@ const MyBookings = () => {
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="text-center text-gray-500 dark:text-gray-400 text-lg"
+          className="text-center text-[#FFD166] text-lg"
         >
           You haven’t booked any events yet.
         </motion.p>
@@ -110,7 +108,7 @@ const MyBookings = () => {
           className="overflow-x-auto"
         >
           <table className="table table-zebra text-gray-700  border border-gray-200 dark:border-gray-700">
-            <thead className="bg-gray-100  text-orange-600 dark:text-orange-400">
+            <thead className="bg-gray-100  text-[#FFD16] dark:text-[#FFD16]">
               <tr>
                 <th>#</th>
                 <th>Event</th>
@@ -128,7 +126,7 @@ const MyBookings = () => {
                   className="hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
                 >
                   <td>{index + 1}</td>
-                  <td className="font-semibold text-orange-600 dark:text-orange-300">
+                  <td className="font-semibold text-[#FFD16] dark:text-[#FFD16]">
                     {booking.eventName}
                   </td>
                   <td>{booking.eventType}</td>
@@ -162,7 +160,7 @@ const MyBookings = () => {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.8 }}
                 whileHover={{ scale: 1.03 }}
-                className="bg-base-100 shadow-xl rounded-2xl p-6 border border-gray-200 dark:border-gray-700 relative transition-transform hover:shadow-2xl hover:border-orange-400"
+                className="bg-base-100 shadow-xl rounded-2xl p-6 border border-gray-200 dark:border-gray-700 relative transition-transform hover:shadow-2xl hover:border-"
               >
                 <button
                   onClick={() => handleDelete(booking._id)}
@@ -171,19 +169,19 @@ const MyBookings = () => {
                 >
                   <FaTrash />
                 </button>
-                <h3 className="text-2xl font-semibold text-orange-600 dark:text-orange-400 mb-3">
+                <h3 className="text-2xl font-semibold text-[#FFD16] dark:text-[#FFD16] mb-3">
                   {booking.eventName}
                 </h3>
                 <p className="text-sm text-gray-600 dark:text-gray-400 flex items-center gap-2">
-                  <FaCalendarAlt className="text-orange-500" />
+                  <FaCalendarAlt className="text-" />
                   {booking.eventDate}
                 </p>
                 <p className="text-sm text-gray-600 dark:text-gray-400 flex items-center gap-2">
-                  <FaUser className="text-orange-500" />
+                  <FaUser className="text-" />
                   {booking.creatorName}
                 </p>
                 <p className="text-sm text-gray-600 dark:text-gray-400 flex items-center gap-2">
-                  <FaMapMarkerAlt className="text-orange-500" />
+                  <FaMapMarkerAlt className="text-" />
                   {booking.location || "N/A"}
                 </p>
                 <p className="text-gray-700 dark:text-gray-300 mt-4">

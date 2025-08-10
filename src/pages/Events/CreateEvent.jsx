@@ -55,7 +55,7 @@ const CreateEvent = () => {
 
         {/* Event Form */}
         <div className="flex-1 w-full">
-          <h2 className="text-3xl font-bold text-orange-500 mb-6 text-center">
+          <h2 className="text-3xl font-bold text-[#FFD166] mb-6 text-center">
             Create New Event
           </h2>
 
@@ -187,7 +187,7 @@ const CreateEvent = () => {
             <div className="form-control mt-6">
               <button
                 type="submit"
-                className="btn bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-transform duration-300 w-full"
+                className="btn bg-[#FFD166] text-white hover:bg-[#FFD166] hover:scale-105 transition-transform duration-300 w-full"
               >
                 Create Event
               </button>

@@ -84,12 +84,12 @@ const ManageEvents = () => {
         transition={{ duration: 0.5 }}
         className="flex items-center justify-between mb-6"
       >
-        <h2 className="text-4xl font-bold text-orange-500 dark:text-orange-400">
+        <h2 className="text-4xl font-bold text-[#FFD166] dark:text-[#FFD166]">
           Manage Events
         </h2>
         <button
           onClick={toggleView}
-          className="btn btn-sm btn-outline border-orange-500 text-orange-500 hover:bg-orange-500 hover:text-white"
+          className="btn btn-sm btn-outline border-[#FFD166] text-[#FFD166] hover:bg-[#FFD166] hover:text-white"
         >
           {viewMode === "card" ? (
             <>
@@ -118,7 +118,7 @@ const ManageEvents = () => {
           className="overflow-x-auto"
         >
           <table className="table table-zebra text-gray-700 border border-gray-200 dark:border-gray-700">
-            <thead className="bg-gray-100 text-orange-600 dark:text-orange-400">
+            <thead className="bg-gray-100 text-[#FFD166] dark:text-[#FFD166]">
               <tr>
                 <th>#</th>
                 <th>Event</th>
@@ -135,7 +135,7 @@ const ManageEvents = () => {
                   className="hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
                 >
                   <td>{index + 1}</td>
-                  <td className="font-semibold text-orange-600 dark:text-orange-300">
+                  <td className="font-semibold text-[#FFD166] dark:text-[#FFD166]">
                     {event.eventName}
                   </td>
                   <td>{event.eventType}</td>
@@ -174,7 +174,7 @@ const ManageEvents = () => {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.8 }}
                 whileHover={{ scale: 1.03 }}
-                className="bg-base-100 shadow-xl rounded-2xl p-6 border border-gray-200 dark:border-gray-700 relative transition-transform hover:shadow-2xl hover:border-orange-400"
+                className="bg-base-100 shadow-xl rounded-2xl p-6 border border-gray-200 dark:border-gray-700 relative transition-transform hover:shadow-2xl hover:border-[#FFD166]"
               >
                 <div className="absolute top-3 right-3 flex gap-2">
                   <Link
@@ -192,19 +192,19 @@ const ManageEvents = () => {
                     <FaTrash />
                   </button>
                 </div>
-                <h3 className="text-2xl font-semibold text-orange-600 dark:text-orange-400 mb-3">
+                <h3 className="text-2xl font-semibold text-[#FFD166] dark:text-[#FFD166] mb-3">
                   {event.eventName}
                 </h3>
                 <p className="text-sm text-gray-600 dark:text-gray-400 flex items-center gap-2">
-                  <FaCalendarAlt className="text-orange-500" />
+                  <FaCalendarAlt className="text-[#FFD166]" />
                   {event.eventDate}
                 </p>
                 <p className="text-sm text-gray-600 dark:text-gray-400 flex items-center gap-2">
-                  <FaUser className="text-orange-500" />
+                  <FaUser className="text-[#FFD166]" />
                   {event.creatorName}
                 </p>
                 <p className="text-sm text-gray-600 dark:text-gray-400 flex items-center gap-2">
-                  <FaMapMarkerAlt className="text-orange-500" />
+                  <FaMapMarkerAlt className="text-[#FFD166]" />
                   {event.location || "N/A"}
                 </p>
                 <p className="text-gray-700 dark:text-gray-300 mt-4">

@@ -84,7 +84,7 @@ const EventDetails = () => {
         {/* Step Back Button */}
         <button
           onClick={() => navigate(-1)}
-          className="flex items-center gap-2 text-orange-600 dark:text-orange-400 mb-6 hover:underline"
+          className="flex items-center gap-2 text-[#FFD166] dark:text-[#FFD166] mb-6 hover:underline"
           aria-label="Go Back"
         >
           <FaArrowLeft /> Back
@@ -99,15 +99,15 @@ const EventDetails = () => {
           />
 
           <div className="flex-1 space-y-4">
-            <h2 className="text-3xl font-bold text-orange-600 dark:text-orange-400">
+            <h2 className="text-3xl font-bold text-[#FFD166] dark:text-[#FFD166]">
               {eventName}
             </h2>
             <p className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
-              <FaMapMarkedAlt className="text-orange-500" />
+              <FaMapMarkedAlt className="text-[#FFD166]" />
               Type: <span className="font-semibold">{eventType}</span>
             </p>
             <p className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
-              <FaCalendarAlt className="text-orange-500" />
+              <FaCalendarAlt className="text-[#FFD166]" />
               Date: <span className="font-semibold">{eventDate}</span>
             </p>
             <p className="text-gray-700 dark:text-gray-300">{description}</p>
@@ -125,7 +125,7 @@ const EventDetails = () => {
           onSubmit={handleBooking}
           className="mt-10 bg-gray-50 dark:bg-gray-700 p-6 rounded-xl shadow-inner"
         >
-          <h3 className="text-2xl font-semibold text-orange-600 dark:text-orange-400 mb-4">
+          <h3 className="text-2xl font-semibold text-[#FFD166] dark:text-[#FFD166] mb-4">
             Participant Info
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -160,7 +160,7 @@ const EventDetails = () => {
           </div>
 
           <div className="mt-6">
-            <button className="btn bg-orange-500 text-white w-full hover:bg-orange-600 transition-all duration-300">
+            <button className="btn bg-[#FFD166] text-white w-full hover:bg-[#FFD166] transition-all duration-300">
               Book Now
             </button>
           </div>

@@ -34,8 +34,8 @@ const NavBar = () => {
 
   const navLinkClass = ({ isActive }) =>
     `block px-4 py-2 rounded-md uppercase text-sm font-semibold tracking-wide transition-all duration-300 ${
-      isActive ? "text-orange-500" : "text-gray-300"
-    } hover:text-orange-400 hover:bg-orange-100/10`;
+      isActive ? "text-[#FFD166]" : "text-gray-300"
+    } hover:text-[#FFD166] hover:bg-[#FFD166]/10`;
 
   const privateLinks = (
     <>
@@ -94,7 +94,7 @@ const NavBar = () => {
         <li>
           <button
             onClick={handleSingOut}
-            className="block w-full text-left px-4 py-2 text-sm font-semibold uppercase text-gray-300 hover:bg-orange-100/10 hover:text-orange-500 transition-all rounded-md"
+            className="block w-full text-left px-4 py-2 text-sm font-semibold uppercase text-gray-300 hover:bg-[#FFD166]/10 hover:text-[#FFD166] transition-all rounded-md"
           >
             Logout
           </button>
