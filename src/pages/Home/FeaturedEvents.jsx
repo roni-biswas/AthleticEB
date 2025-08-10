@@ -34,9 +34,9 @@ const FeaturedEvents = () => {
   }, []);
 
   return (
-    <section className="bg-gradient-to-br from-[#1e1b4b] via-[#312e81] to-[#1e1b4b] text-white py-16">
+    <section className="bg-[#0f172a] text-white py-16">
       <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 className="text-3xl md:text-4xl font-bold text-orange-400 mb-12 drop-shadow">
+        <h2 className="text-3xl md:text-4xl font-bold text-[#FFD166] mb-12 drop-shadow">
           Featured Events
         </h2>
 
@@ -51,28 +51,28 @@ const FeaturedEvents = () => {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.1, duration: 0.6 }}
-                  className="flex flex-col justify-between bg-indigo-900 p-6 rounded-xl shadow-md hover:shadow-orange-300/30 transition-all duration-300 relative"
+                  className="flex flex-col justify-between bg-[#1e293b] p-6 rounded-xl shadow-md hover:shadow-[#FFD166]/30 transition-all duration-300 relative"
                 >
                   {isComingSoon(event.eventDate) && (
-                    <span className="absolute top-3 right-3 bg-orange-500 text-white text-xs font-semibold px-3 py-1 rounded-full animate-pulse z-10">
+                    <span className="absolute top-3 right-3 bg-[#FFD166] text-[#0f172a] text-xs font-semibold px-3 py-1 rounded-full animate-pulse z-10">
                       Coming Soon
                     </span>
                   )}
 
                   <div className="mb-4 text-left">
-                    <h3 className="text-xl font-semibold text-orange-300 mb-2">
+                    <h3 className="text-xl font-semibold text-[#FFD166] mb-2">
                       {event.eventName}
                     </h3>
                     <div className="flex items-center text-sm text-gray-300 mb-1">
-                      <FaCalendarAlt className="mr-2 text-orange-400" />
+                      <FaCalendarAlt className="mr-2 text-[#FFD166]" />
                       {new Date(event.eventDate).toLocaleDateString("en-GB")}
                     </div>
                     <div className="flex items-center text-sm text-gray-300 mb-3">
-                      <FaMapMarkerAlt className="mr-2 text-orange-400" />
+                      <FaMapMarkerAlt className="mr-2 text-[#FFD166]" />
                       {event.location}
                     </div>
                     <div className="text-sm text-gray-400">
-                      <span className="font-semibold text-orange-300">
+                      <span className="font-semibold text-[#FFD166]">
                         Starts In:{" "}
                       </span>
                       <Countdown date={new Date(event.eventDate)} />
@@ -81,7 +81,7 @@ const FeaturedEvents = () => {
 
                   <Link
                     to={`/eventDetails/${event._id || event.id}`}
-                    className="mt-auto block w-full bg-orange-500 hover:bg-orange-600 text-white py-2 px-4 rounded-md font-medium transition-transform hover:scale-105 text-center"
+                    className="mt-auto block w-full bg-[#FFD166] hover:bg-[#f2c94c] text-[#0f172a] py-2 px-4 rounded-md font-medium transition-transform hover:scale-105 text-center"
                   >
                     View Details
                   </Link>
@@ -99,7 +99,7 @@ const FeaturedEvents = () => {
         >
           <Link
             to="/all-events"
-            className="inline-block border border-orange-500 text-orange-500 hover:bg-orange-500 hover:text-white px-6 py-2 rounded-md font-medium transition-all duration-300 hover:scale-105"
+            className="inline-block border border-[#FFD166] text-[#FFD166] hover:bg-[#FFD166] hover:text-[#0f172a] px-6 py-2 rounded-md font-medium transition-all duration-300 hover:scale-105"
           >
             See All Events
           </Link>
