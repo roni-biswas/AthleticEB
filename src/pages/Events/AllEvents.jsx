@@ -90,9 +90,9 @@ const AllEvents = () => {
   if (isLoading || loading) return <Loading />;
 
   return (
-    <section className="min-h-screen bg-gradient-to-br from-[#1e1b4b] via-[#312e81] to-[#1e1b4b] py-20 px-4 md:px-12 lg:px-16 xl:px-24 text-white pt-28">
+    <section className="min-h-screen bg-[#111827] py-20 px-4 md:px-12 lg:px-16 xl:px-24 text-white pt-28">
       <motion.div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-10">
-        <h2 className="text-4xl font-bold text-orange-400">All Events</h2>
+        <h2 className="text-4xl font-bold text-[#FFD166]">All Events</h2>
 
         <div className="flex flex-wrap gap-3 items-center w-full md:w-auto">
           <div className="flex-1 md:flex-none relative max-w-sm">
@@ -101,15 +101,15 @@ const AllEvents = () => {
               placeholder="Search by event or location..."
               value={search}
               onChange={handleSearch}
-              className="w-full pl-10 pr-4 py-2 rounded-lg bg-indigo-800 text-white placeholder-gray-300 border border-indigo-500 focus:outline-none focus:ring-2 focus:ring-orange-400"
+              className="w-full pl-10 pr-4 py-2 rounded-lg bg-[#1F2937] text-white placeholder-gray-400 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#FFD166]"
             />
-            <FaSearch className="absolute top-2.5 left-3 text-orange-400" />
+            <FaSearch className="absolute top-2.5 left-3 text-[#FFD166]" />
           </div>
 
           <select
             value={sortKey}
             onChange={(e) => setSortKey(e.target.value)}
-            className="px-4 py-2 rounded-lg bg-indigo-800 text-orange-400 border border-indigo-500 focus:outline-none focus:ring-2 focus:ring-orange-400"
+            className="px-4 py-2 rounded-lg bg-[#1F2937] text-[#FFD166] border border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#FFD166]"
           >
             <option value="dateAsc">Date ↑</option>
             <option value="dateDesc">Date ↓</option>
@@ -121,7 +121,7 @@ const AllEvents = () => {
             onClick={() =>
               setViewMode((v) => (v === "card" ? "table" : "card"))
             }
-            className="px-4 py-2 border border-orange-400 text-orange-400 rounded-lg transition hover:bg-orange-500 hover:text-white"
+            className="px-4 py-2 border border-[#FFD166] text-[#FFD166] rounded-lg transition hover:bg-[#FFD166] hover:text-gray-900"
           >
             {viewMode === "card" ? (
               <>
@@ -144,7 +144,7 @@ const AllEvents = () => {
               <motion.div
                 key={e._id}
                 whileHover={{ scale: 1.03 }}
-                className="flex flex-col justify-between bg-indigo-900 text-white shadow-lg rounded-2xl p-6 border border-indigo-700 hover:shadow-orange-400/20"
+                className="flex flex-col justify-between bg-[#1F2937] text-white shadow-lg rounded-2xl p-6 border border-gray-700 hover:shadow-[#FFD166]/30"
               >
                 <div>
                   <img
@@ -152,25 +152,25 @@ const AllEvents = () => {
                     alt={e.eventName}
                     className="w-full h-44 object-cover rounded-xl mb-5"
                   />
-                  <h3 className="text-xl font-semibold text-orange-400">
+                  <h3 className="text-xl font-semibold text-[#FFD166]">
                     {highlight(e.eventName, searchTerm)}
                   </h3>
                   <p className="flex items-center text-sm mt-3 text-gray-300">
-                    <FaCalendarAlt className="mr-2 text-orange-400" />{" "}
+                    <FaCalendarAlt className="mr-2 text-[#FFD166]" />{" "}
                     {e.eventDate}
                   </p>
                   <p className="flex items-center text-sm text-gray-300">
-                    <FaMapMarkerAlt className="mr-2 text-orange-400" />{" "}
+                    <FaMapMarkerAlt className="mr-2 text-[#FFD166]" />{" "}
                     {highlight(e.location, searchTerm)}
                   </p>
                   <p className="flex items-center text-sm text-gray-300">
-                    <FaUser className="mr-2 text-orange-400" /> {e.creatorName}
+                    <FaUser className="mr-2 text-[#FFD166]" /> {e.creatorName}
                   </p>
                 </div>
 
                 <Link
                   to={`/eventDetails/${e._id}`}
-                  className="block mt-5 bg-orange-500 text-white py-2 rounded-lg text-center hover:bg-orange-600 transition"
+                  className="block mt-5 bg-[#FFD166] text-gray-900 py-2 rounded-lg text-center hover:bg-[#e6bb58] transition"
                 >
                   View Details
                 </Link>
@@ -178,7 +178,7 @@ const AllEvents = () => {
             ))}
           </div>
         ) : (
-          <p className="text-center text-gray-300 mt-12">
+          <p className="text-center text-gray-400 mt-12">
             No events found matching{" "}
             <span className="font-semibold">"{searchTerm}"</span>
           </p>
@@ -186,8 +186,8 @@ const AllEvents = () => {
       ) : // Table View
       paginated.length > 0 ? (
         <div className="overflow-x-auto">
-          <table className="min-w-full bg-indigo-900 text-white border border-indigo-700 rounded-xl overflow-hidden">
-            <thead className="bg-indigo-800 text-orange-400">
+          <table className="min-w-full bg-[#1F2937] text-white border border-gray-700 rounded-xl overflow-hidden">
+            <thead className="bg-[#374151] text-[#FFD166]">
               <tr>
                 <th className="p-3">#</th>
                 <th className="p-3 text-left">Event</th>
@@ -199,7 +199,7 @@ const AllEvents = () => {
             </thead>
             <tbody>
               {paginated.map((e, i) => (
-                <tr key={e._id} className="hover:bg-indigo-800 transition">
+                <tr key={e._id} className="hover:bg-[#374151] transition">
                   <td className="p-2 text-center">
                     {(currentPage - 1) * itemsPerPage + i + 1}
                   </td>
@@ -210,7 +210,7 @@ const AllEvents = () => {
                   <td className="p-2 text-center">
                     <Link
                       to={`/eventDetails/${e._id}`}
-                      className="bg-orange-500 text-white px-3 py-1 rounded hover:bg-orange-600 transition"
+                      className="bg-[#FFD166] text-gray-900 px-3 py-1 rounded hover:bg-[#e6bb58] transition"
                     >
                       View
                     </Link>
@@ -221,7 +221,7 @@ const AllEvents = () => {
           </table>
         </div>
       ) : (
-        <p className="text-center text-gray-300 mt-12">
+        <p className="text-center text-gray-400 mt-12">
           No events found matching{" "}
           <span className="font-semibold">"{searchTerm}"</span>
         </p>
@@ -233,7 +233,7 @@ const AllEvents = () => {
           <button
             disabled={currentPage === 1}
             onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
-            className="px-4 py-2 rounded-lg bg-indigo-700 text-orange-300 disabled:opacity-50"
+            className="px-4 py-2 rounded-lg bg-[#374151] text-[#FFD166] disabled:opacity-50"
           >
             Prev
           </button>
@@ -243,8 +243,8 @@ const AllEvents = () => {
               onClick={() => setCurrentPage(i + 1)}
               className={`px-4 py-2 rounded-lg ${
                 currentPage === i + 1
-                  ? "bg-orange-500 text-white"
-                  : "bg-indigo-700 text-orange-300"
+                  ? "bg-[#FFD166] text-gray-900"
+                  : "bg-[#374151] text-[#FFD166]"
               }`}
             >
               {i + 1}
@@ -253,7 +253,7 @@ const AllEvents = () => {
           <button
             disabled={currentPage === totalPages}
             onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
-            className="px-4 py-2 rounded-lg bg-indigo-700 text-orange-300 disabled:opacity-50"
+            className="px-4 py-2 rounded-lg bg-[#374151] text-[#FFD166] disabled:opacity-50"
           >
             Next
           </button>
